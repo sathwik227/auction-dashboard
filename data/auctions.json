@@ -1,605 +1,5 @@
 [
   {
-    "id": "baanknet:BARBYUVA1",
-    "source": "baanknet",
-    "auctionId": "BARBYUVA1",
-    "bankName": "Bank of Baroda",
-    "propertyType": "Residential",
-    "city": "Rajamahendravaram",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 10000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306483/5d08cf583e7971061a148b211852761e81dba8e2",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:BARBYUVA2",
-    "source": "baanknet",
-    "auctionId": "BARBYUVA2",
-    "bankName": "Bank of Baroda",
-    "propertyType": "Residential",
-    "city": "Rajamahendravaram",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 5000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306487/d8262b3cde606df9a7b739bdec97a776a54ba18b",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:BARBYUVA3",
-    "source": "baanknet",
-    "auctionId": "BARBYUVA3",
-    "bankName": "Bank of Baroda",
-    "propertyType": "Residential",
-    "city": "Rajamahendravaram",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2250000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306488/6f07654b0422333e36b89c9a69302a2835a6c939",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:BARBYUVA4",
-    "source": "baanknet",
-    "auctionId": "BARBYUVA4",
-    "bankName": "Bank of Baroda",
-    "propertyType": "Residential",
-    "city": "Rajamahendravaram",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2900000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306489/6dadbbb0e6dc81aaf7aa2a2030b5fe91c7c1a310",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:CNRB51797249",
-    "source": "baanknet",
-    "auctionId": "CNRB51797249",
-    "bankName": "Canara Bank",
-    "propertyType": "Residential",
-    "city": "Eluru",
-    "district": "Eluru",
-    "state": "Andhra Pradesh",
-    "reservePrice": 16146000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/302948/7a4654eb2fcfbd8b36ee733755f8f382256598e9",
-    "scrapedAt": "2026-11-05T08:03:19+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:CNRB51809867",
-    "source": "baanknet",
-    "auctionId": "CNRB51809867",
-    "bankName": "Canara Bank",
-    "propertyType": "Residential",
-    "city": "Eluru",
-    "district": "Eluru",
-    "state": "Andhra Pradesh",
-    "reservePrice": 14490000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/302946/19c42e05568873c69ab98371e7ab314eb4db529b",
-    "scrapedAt": "2026-11-05T08:03:19+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:IBKLSKSTPL",
-    "source": "baanknet",
-    "auctionId": "IBKLSKSTPL",
-    "bankName": "Industrial Development Bank of India Limited",
-    "propertyType": "Residential",
-    "city": "Kovvur",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 8939000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305266/2dece0013e0df7cc6591a7f51733716ae902f108",
-    "scrapedAt": "2026-12-05T09:30:26+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN78622262031",
-    "source": "baanknet",
-    "auctionId": "SBIN78622262031",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Bhainsa",
-    "district": "Nirmal",
-    "state": "Telangana",
-    "reservePrice": 6000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/299157/3faa7443f40a491deb2f040ca660ea2aa0161396",
-    "scrapedAt": "2026-11-05T08:03:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN78622262291",
-    "source": "baanknet",
-    "auctionId": "SBIN78622262291",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Bhainsa",
-    "district": "Nirmal",
-    "state": "Telangana",
-    "reservePrice": 4057000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/299191/5a18661209eeff67089b96ca5b19ba2442852cdc",
-    "scrapedAt": "2026-12-05T09:30:29+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN78622262462",
-    "source": "baanknet",
-    "auctionId": "SBIN78622262462",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Bhainsa",
-    "district": "Nirmal",
-    "state": "Telangana",
-    "reservePrice": 25000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/299193/b51ec43814d591329775cc2a89b76dbd15b49f7b",
-    "scrapedAt": "2026-12-05T09:30:29+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN7862226263",
-    "source": "baanknet",
-    "auctionId": "SBIN7862226263",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Nirmal",
-    "district": "Nirmal",
-    "state": "Telangana",
-    "reservePrice": 5688000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/299175/da2e8d3ae2eaf790951de27f2066897c4cf22f66",
-    "scrapedAt": "2026-11-05T08:03:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN89827445203",
-    "source": "baanknet",
-    "auctionId": "SBIN89827445203",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 3400000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306191/a32a57dce57000b0e80022275bea465cb293cf54",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBIN91050510082",
-    "source": "baanknet",
-    "auctionId": "SBIN91050510082",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Hyderabad",
-    "district": "Hyderabad",
-    "state": "Telangana",
-    "reservePrice": 5816000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/303996/07e4f67f151e8b02bc5c0caa557ecaebac72f04b",
-    "scrapedAt": "2026-12-05T09:30:28+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBINPODILIPAVANKUMAR",
-    "source": "baanknet",
-    "auctionId": "SBINPODILIPAVANKUMAR",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Vijayawada",
-    "district": "NTR",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2225000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306291/e9d05e67f58aee2ce4c0064db17961a0877571ec",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:SBINYEGINENISRINIVASULU",
-    "source": "baanknet",
-    "auctionId": "SBINYEGINENISRINIVASULU",
-    "bankName": "State Bank of India",
-    "propertyType": "Residential",
-    "city": "Vijayawada",
-    "district": "NTR",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2225000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/306296/f55466dcc63dbdb8363c217dfb841a2a09c71fc6",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINARBTPT7337",
-    "source": "baanknet",
-    "auctionId": "UBINARBTPT7337",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Kurnool",
-    "district": "Kurnool",
-    "state": "Andhra Pradesh",
-    "reservePrice": 9846000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305108/1af2acb3c0eee8746d3194fcad2875bcdcccbd7f",
-    "scrapedAt": "2026-12-05T09:30:26+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINHYDARB9239A",
-    "source": "baanknet",
-    "auctionId": "UBINHYDARB9239A",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Hyderabad",
-    "district": "Hyderabad",
-    "state": "Telangana",
-    "reservePrice": 9800000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/303416/e427acd023173071674fbede9d8ad9546aec86ac",
-    "scrapedAt": "2026-12-05T09:30:29+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINHYDKHM3894",
-    "source": "baanknet",
-    "auctionId": "UBINHYDKHM3894",
-    "bankName": "Union Bank of India",
-    "propertyType": "Commercial",
-    "city": "Suryapet",
-    "district": "Suryapet",
-    "state": "Telangana",
-    "reservePrice": 4800000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/301902/1b81842d2121513fe2152c838715ce60c000b400",
-    "scrapedAt": "2026-12-05T09:30:29+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINHYDNIZ3406",
-    "source": "baanknet",
-    "auctionId": "UBINHYDNIZ3406",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Bhimgal",
-    "district": "Nizamabad",
-    "state": "Telangana",
-    "reservePrice": 2347000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/303219/bd06a3c227d52ca2bdecf36fdc5473b13c5fb7c1",
-    "scrapedAt": "2026-12-05T09:30:29+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINHYDPGT5206",
-    "source": "baanknet",
-    "auctionId": "UBINHYDPGT5206",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Hyderabad",
-    "district": "Hyderabad",
-    "state": "Telangana",
-    "reservePrice": 13700000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305805/7303c97c65d34b1400180d84583902e969d4c2ae",
-    "scrapedAt": "2026-12-05T09:30:27+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINHYDPGT8921",
-    "source": "baanknet",
-    "auctionId": "UBINHYDPGT8921",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Hyderabad",
-    "district": "Hyderabad",
-    "state": "Telangana",
-    "reservePrice": 10100000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305818/99befdbe99a16477dbe7315ea2a102e37214c385",
-    "scrapedAt": "2026-12-05T09:30:27+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTNLR00025",
-    "source": "baanknet",
-    "auctionId": "UBINTPTNLR00025",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2330000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305500/76f835bbf456551320c9a4e36bb3c13e6f73dfc1",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTNLR00487",
-    "source": "baanknet",
-    "auctionId": "UBINTPTNLR00487",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Kavali",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 19300000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305545/5b8dbe63befaf0f5624b5c336809db195c9a1ea5",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTNLR17362",
-    "source": "baanknet",
-    "auctionId": "UBINTPTNLR17362",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 1800000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305460/b68b7f87bc9dd07c5a99e186618795f94710071c",
-    "scrapedAt": "2026-12-05T09:30:26+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTNLR20153",
-    "source": "baanknet",
-    "auctionId": "UBINTPTNLR20153",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 3000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305447/6d93bd8b2014115b521cfeb01712cf8c6bee08a0",
-    "scrapedAt": "2026-12-05T09:30:26+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTTPT7422A",
-    "source": "baanknet",
-    "auctionId": "UBINTPTTPT7422A",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 4750000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/292288/2582914704d5a469b9940297b02172f03f664276",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINTPTTPT7422B",
-    "source": "baanknet",
-    "auctionId": "UBINTPTTPT7422B",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Nellore",
-    "district": "Sri Potti Sriramulu Nellore",
-    "state": "Andhra Pradesh",
-    "reservePrice": 1667000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/292295/7671ebbc88e74575c60e15d2d5ad8c10eb16f844",
-    "scrapedAt": "2026-12-05T09:30:24+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVJWARB3256A",
-    "source": "baanknet",
-    "auctionId": "UBINVJWARB3256A",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Narasapur",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 24271500.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305754/bf197a35121a793b0eae55a5c1b27aa3b936c968",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVJWARB3256B",
-    "source": "baanknet",
-    "auctionId": "UBINVJWARB3256B",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Narasapur",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 41618500.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305758/1ae429bcec23e01d5bc014897bf166f3b3e76a47",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVJWARB3256C",
-    "source": "baanknet",
-    "auctionId": "UBINVJWARB3256C",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Tadepalligudem",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 6985000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305766/b0604f149d6ce60f6a7bd2d5ef8ef49058001e59",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVJWARB3256D",
-    "source": "baanknet",
-    "auctionId": "UBINVJWARB3256D",
-    "bankName": "Union Bank of India",
-    "propertyType": "Industrial",
-    "city": "Yernagudem",
-    "district": "East Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 23311500.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305772/7e2e6cc54b83861211e36e3ae35d51d81edd4b20",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVSKETA3256A",
-    "source": "baanknet",
-    "auctionId": "UBINVSKETA3256A",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Narasapur",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 17700000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/281444/a71afb38161700a55473ce0587b761ba999f65c7",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVSKETA3256B",
-    "source": "baanknet",
-    "auctionId": "UBINVSKETA3256B",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Narasapur",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 21600000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/281445/3bf40765d14410b3468c8a66854de249da7681f7",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVSKETA3256C",
-    "source": "baanknet",
-    "auctionId": "UBINVSKETA3256C",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Narasapur",
-    "district": "West Godavari",
-    "state": "Andhra Pradesh",
-    "reservePrice": 22500000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/281446/555210ea883152bd28af5e7440a7c3bb743642b2",
-    "scrapedAt": "2026-12-05T09:30:25+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "baanknet:UBINVSKVZN6001",
-    "source": "baanknet",
-    "auctionId": "UBINVSKVZN6001",
-    "bankName": "Union Bank of India",
-    "propertyType": "Residential",
-    "city": "Kothavalasa",
-    "district": "Vizianagaram",
-    "state": "Andhra Pradesh",
-    "reservePrice": 3536000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://baanknet.com/property-detail/305366/94722c993fa0fc46695b16c8893f86ad6a2e8c4a",
-    "scrapedAt": "2026-12-05T09:30:26+00:00",
-    "listingPortal": "BaankNet"
-  },
-  {
-    "id": "eauctiondekho:aadhar-housing-finance-ltd-auctions-for-residential-property-in-krishna-andhra-pradesh-s5cuanuxzn",
-    "source": "eauctiondekho",
-    "auctionId": "aadhar-housing-finance-ltd-auctions-for-residential-property-in-krishna-andhra-pradesh-s5cuanuxzn",
-    "bankName": "Aadhar Housing Finance Ltd.",
-    "propertyType": "Residential",
-    "city": "Krishna",
-    "district": "Krishna",
-    "state": "Andhra Pradesh",
-    "reservePrice": 5.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://www.bankeauctions.com/immovable-flat-surat-244130",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
-    "listingPortal": "bankeauctions"
-  },
-  {
-    "id": "eauctiondekho:andhra-pradesh-grameena-bank-auctions-for-residential-property-in-vijayawada-andhra-pradesh-5tj15cehmj",
-    "source": "eauctiondekho",
-    "auctionId": "andhra-pradesh-grameena-bank-auctions-for-residential-property-in-vijayawada-andhra-pradesh-5tj15cehmj",
-    "bankName": "ANDHRA PRADESH GRAMEENA BANK",
-    "propertyType": "Residential",
-    "city": "Vijayawada",
-    "district": "Vijayawada",
-    "state": "Andhra Pradesh",
-    "reservePrice": 1936000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://bankauctions.in/auction/site-at-vanukuru-village-penamaluru-m-kankipadu/",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
-    "listingPortal": "bankauctions"
-  },
-  {
-    "id": "eauctiondekho:axis-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-hfnqj7wq4o",
-    "source": "eauctiondekho",
-    "auctionId": "axis-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-hfnqj7wq4o",
-    "bankName": "Axis Bank",
-    "propertyType": "Residential",
-    "city": "Krishna",
-    "district": "Krishna",
-    "state": "Andhra Pradesh",
-    "reservePrice": 24.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://www.bankeauctions.com/immovable-flat-raigad-245155",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
-    "listingPortal": "bankeauctions"
-  },
-  {
-    "id": "eauctiondekho:cholamandalam-investment-and-finance-company-limited-auctions-for-residential-property-in-rajahmundry-andhra-pradesh-43x4nussng",
-    "source": "eauctiondekho",
-    "auctionId": "cholamandalam-investment-and-finance-company-limited-auctions-for-residential-property-in-rajahmundry-andhra-pradesh-43x4nussng",
-    "bankName": "Cholamandalam Investment And Finance Company Limited",
-    "propertyType": "Residential",
-    "city": "Rajahmundry",
-    "district": "Rajahmundry",
-    "state": "Andhra Pradesh",
-    "reservePrice": 2950000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://bankauctions.in/auction/land-and-building-at-undrajavaram-village-west-godavari-district-tanuku/",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
-    "listingPortal": "bankauctions"
-  },
-  {
-    "id": "eauctiondekho:karur-vysya-bank-auctions-for-residential-property-in-vijayawada-andhra-pradesh-o1r2to7ptd",
-    "source": "eauctiondekho",
-    "auctionId": "karur-vysya-bank-auctions-for-residential-property-in-vijayawada-andhra-pradesh-o1r2to7ptd",
-    "bankName": "Karur Vysya Bank",
-    "propertyType": "Residential",
-    "city": "Vijayawada",
-    "district": "Vijayawada",
-    "state": "Andhra Pradesh",
-    "reservePrice": 79000000.0,
-    "auctionDate": "2026-12-10",
-    "detailUrl": "https://bankauctions.in/auction/industrial-plot-at-kondapalli-ibrahimpatnam-krishnaandhra-pradesh/",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
-    "listingPortal": "bankauctions"
-  },
-  {
     "id": "baanknet:BARBALLANAGASAIPRANAY",
     "source": "baanknet",
     "auctionId": "BARBALLANAGASAIPRANAY",
@@ -686,7 +86,7 @@
     "reservePrice": 7.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-floor-botad-245593",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -701,7 +101,7 @@
     "reservePrice": 72000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-nallapadu-ankireddypalem-guntur/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -716,7 +116,7 @@
     "reservePrice": 9500000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-polam-guntakal-anantapur/",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -731,7 +131,7 @@
     "reservePrice": 4000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-jangareddygudem-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -746,7 +146,7 @@
     "reservePrice": 5500000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-devarapalli-sri-kovvur-west-godavari/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -761,7 +161,7 @@
     "reservePrice": 12000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-jangareddygudem-west-godavari-3/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -776,7 +176,7 @@
     "reservePrice": 5800000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-alakollu-palakollu-west-godavari/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -791,7 +191,7 @@
     "reservePrice": 6700000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-krishna-nuziveedu-agiripalli-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -806,7 +206,7 @@
     "reservePrice": 7500000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-darsi-prakasam/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -821,7 +221,7 @@
     "reservePrice": 5500000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/flat-at-chinnamushidiwada-pendurthi-greater-visakhapatnam/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -836,7 +236,7 @@
     "reservePrice": 2000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/commercial-property-at-rangasai-petwarangal/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -851,7 +251,7 @@
     "reservePrice": 8000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-with-konduru-village-kalidindi-mandal-krishna-district/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -866,7 +266,7 @@
     "reservePrice": 4000000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/land-at-konduru-village-kalidindi-mandal-krishna-district/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -881,7 +281,67 @@
     "reservePrice": 2500000.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://bankauctions.in/auction/flat-at-shiva-nagar-greater-warangal/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:ikf-home-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-i9rs08r7zw",
+    "source": "eauctiondekho",
+    "auctionId": "ikf-home-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-i9rs08r7zw",
+    "bankName": "IKF home finance limited",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 7330400.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/house-at-tadban-khaja-pahad-hyderabad/",
+    "scrapedAt": "2026-12-11T16:43:39+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:ikf-home-finance-limited-auctions-for-residential-property-in-vijayawada-andhra-pradesh-j5v3rcanir",
+    "source": "eauctiondekho",
+    "auctionId": "ikf-home-finance-limited-auctions-for-residential-property-in-vijayawada-andhra-pradesh-j5v3rcanir",
+    "bankName": "IKF home finance limited",
+    "propertyType": "Residential",
+    "city": "Vijayawada",
+    "district": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "reservePrice": 1000000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/land-and-building-at-kabadigudem-near-gun-bazard-ward-eluru-muncipal-corporation-area/",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:international-asset-reconstruction-company-auctions-for-residential-property-in-hyderabad-telangana-tl3cq6xtjt",
+    "source": "eauctiondekho",
+    "auctionId": "international-asset-reconstruction-company-auctions-for-residential-property-in-hyderabad-telangana-tl3cq6xtjt",
+    "bankName": "International Asset Reconstruction Company",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 4000000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/flat-at-osmanpura-azampura-hyderabad-3/",
+    "scrapedAt": "2026-12-11T16:43:39+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:karur-vysya-bank-auctions-for-residential-property-in-hyderabad-telangana-bpvif8iqv4",
+    "source": "eauctiondekho",
+    "auctionId": "karur-vysya-bank-auctions-for-residential-property-in-hyderabad-telangana-bpvif8iqv4",
+    "bankName": "Karur Vysya Bank",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 25400000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/flat-at-valluvar-nagar-hastinapuri-colony-ammuguda-malkajgiri-telangana/",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -896,7 +356,7 @@
     "reservePrice": 22.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244583",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -911,7 +371,7 @@
     "reservePrice": 9.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244588",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -926,7 +386,7 @@
     "reservePrice": 3.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244585",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -941,7 +401,7 @@
     "reservePrice": 7.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244601",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -956,7 +416,7 @@
     "reservePrice": 6.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244574",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -971,7 +431,7 @@
     "reservePrice": 48.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-244604",
-    "scrapedAt": "2026-12-10T15:35:02+00:00",
+    "scrapedAt": "2026-12-11T16:43:32+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -986,8 +446,113 @@
     "reservePrice": 75.0,
     "auctionDate": "2026-12-11",
     "detailUrl": "https://www.bankeauctions.com/immovable-flat-ranga reddy-245779",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-guntur-andhra-pradesh-ggoskn65se",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-guntur-andhra-pradesh-ggoskn65se",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Guntur",
+    "district": "Guntur",
+    "state": "Andhra Pradesh",
+    "reservePrice": 2779000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/flat-at-narasaraopet-chilakaluripeta-andhra-pradesh/",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-guntur-andhra-pradesh-vo6tvcp8hb",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-guntur-andhra-pradesh-vo6tvcp8hb",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Guntur",
+    "district": "Guntur",
+    "state": "Andhra Pradesh",
+    "reservePrice": 3702000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/plot-at-agathavarappadu-gram-panchayat-pedakakani-sub-district-guntur-andhra-pradesh-522509/",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-2ycpg4wi1k",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-2ycpg4wi1k",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 21965000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/plot-at-rajbhan-road-khairatabad-hyderabad-telangana-500004-hyderabad-india/",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-pmqjsdf1ur",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-pmqjsdf1ur",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 4785000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/plot-at-uppal-mandal-lb-nagar-municipality-ranga-reddy-district-hyderabad-telangana/",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-wqni0xbs4c",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-wqni0xbs4c",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 7476000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/plot-at-almasguda-village-balapur-mandal-rangareddy-district-hyderabad/",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-y6s62tl3kl",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-hyderabad-telangana-y6s62tl3kl",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 1573000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/plot-at-keshampet-mandal-papireddyguda-village-hyderabad-telangana-509216/",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:pnb-housing-finance-limited-auctions-for-residential-property-in-vijayawada-andhra-pradesh-grk9c547gw",
+    "source": "eauctiondekho",
+    "auctionId": "pnb-housing-finance-limited-auctions-for-residential-property-in-vijayawada-andhra-pradesh-grk9c547gw",
+    "bankName": "PNB Housing Finance Limited",
+    "propertyType": "Residential",
+    "city": "Vijayawada",
+    "district": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "reservePrice": 1474000.0,
+    "auctionDate": "2026-12-11",
+    "detailUrl": "https://bankauctions.in/auction/flat-at-brundavan-block-a-ibrahimpatnam-krishna-andhra-pradesh-india-521456/",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
+    "listingPortal": "bankauctions"
   },
   {
     "id": "eauctiondekho:south-indian-bank-auctions-for-residential-property-in-guntur-andhra-pradesh-3zytyw7xvu",
@@ -1001,7 +566,7 @@
     "reservePrice": 2824000.0,
     "auctionDate": "2026-12-12",
     "detailUrl": "https://bankauctions.in/auction/plot-at-agathavarapadu-village-pedakakani-mandal-guntur-district/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1016,7 +581,7 @@
     "reservePrice": 6861000.0,
     "auctionDate": "2026-12-12",
     "detailUrl": "https://bankauctions.in/auction/plot-at-nagulapalem-village-parchur-mandal-bapatla-district/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1031,7 +596,7 @@
     "reservePrice": 3437000.0,
     "auctionDate": "2026-12-12",
     "detailUrl": "https://bankauctions.in/auction/plot-at-nagulapalem-village-parchur-mandal-bapatla-district-2/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1091,7 +656,7 @@
     "reservePrice": 24.0,
     "auctionDate": "2026-12-14",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-krishnagar-246249",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1106,7 +671,7 @@
     "reservePrice": 34.0,
     "auctionDate": "2026-12-14",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12604",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -1166,7 +731,7 @@
     "reservePrice": 23.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential-vijaywada-246610",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1181,7 +746,7 @@
     "reservePrice": 80.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential-rangareddy-246623",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1196,7 +761,7 @@
     "reservePrice": 53.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-house-hyderabad-244556",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1211,7 +776,7 @@
     "reservePrice": 81.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential-tirupati-244509",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1226,7 +791,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246149",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1241,7 +806,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246146",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1256,7 +821,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246148",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1271,7 +836,7 @@
     "reservePrice": 3.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246152",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1286,7 +851,7 @@
     "reservePrice": 90.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246153",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1301,7 +866,7 @@
     "reservePrice": 1.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246154",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1316,7 +881,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246143",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1331,7 +896,7 @@
     "reservePrice": 1.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadapa-246144",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1346,7 +911,7 @@
     "reservePrice": 16.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-krishna distt-246830",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1361,7 +926,7 @@
     "reservePrice": 3933600.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-nr-skylark-syamala-nagar-11th-line-exten-guntur-city-guntur/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1376,7 +941,7 @@
     "reservePrice": 4291200.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-nr-skylark-syamala-nagar-11th-line-exten-guntur-city-guntur-3/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1391,7 +956,7 @@
     "reservePrice": 5103360.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-nr-skylark-syamala-nagar-11th-line-exten-guntur-city-guntur-2/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1406,7 +971,7 @@
     "reservePrice": 3503671.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/plot-at-divyanagar-korremul-village-ghatkesar-hyderabad/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1421,7 +986,7 @@
     "reservePrice": 2029860.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-kollaform-road-nr-devi-plaza-prasadampadu-krishna/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1436,7 +1001,7 @@
     "reservePrice": 4581850.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-rk-residency-gandnapathi-road-ajith-singnagar-durgapurm-vijayawada-krishna/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1451,7 +1016,7 @@
     "reservePrice": 5117000.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-mahita-school-road-balaji-nagar-krishna-lanka-vijayawada-krishna/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1466,7 +1031,7 @@
     "reservePrice": 810810.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-santhi-colony-kanapaka-madhura-ayyannapet-vizianagaram/",
-    "scrapedAt": "2026-12-10T15:34:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1481,7 +1046,7 @@
     "reservePrice": 25.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential flat-mumbai-245358",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1496,7 +1061,7 @@
     "reservePrice": 25.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential flat-mumbai-245357",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1511,7 +1076,7 @@
     "reservePrice": 38.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12726",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -1526,7 +1091,7 @@
     "reservePrice": 4.0,
     "auctionDate": "2026-12-15",
     "detailUrl": "https://www.bankeauctions.com/movable-vehicle-balrampur-246904",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:29+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1601,7 +1166,7 @@
     "reservePrice": 11000000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/residential-house-at-subhash-nagar-vemulawada-sircilla-district/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1616,7 +1181,7 @@
     "reservePrice": 7660000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/house-at-keshampet-road-shadnagar-farooq-nagar-mandal-rangareddy/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1631,7 +1196,7 @@
     "reservePrice": 8400000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/house-at-salarjung-peta-kodad-suryapet/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1646,7 +1211,7 @@
     "reservePrice": 9200000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/residential-house-at-janagaon-village-ramagundam-mandal-dist-peddapally/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1661,7 +1226,7 @@
     "reservePrice": 1.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://www.bankeauctions.com/immovable-flat-hyderabad-246383",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1676,7 +1241,7 @@
     "reservePrice": 45.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-246861",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1691,7 +1256,7 @@
     "reservePrice": 11.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-246859",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1706,7 +1271,7 @@
     "reservePrice": 5.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kozhikode-244555",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1721,7 +1286,7 @@
     "reservePrice": 1930000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/flat-at-ramavarappadu-grama-panchayat-area-ramavarappadu-grama/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1736,7 +1301,7 @@
     "reservePrice": 2935000.0,
     "auctionDate": "2026-12-16",
     "detailUrl": "https://bankauctions.in/auction/flat-at-vijayawada-rural-mandal-gollapudi-grama-panchayathi-gollapudi-grama/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1796,7 +1361,7 @@
     "reservePrice": 69.0,
     "auctionDate": "2026-12-17",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-west godavari district-246858",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1811,7 +1376,7 @@
     "reservePrice": 6435000.0,
     "auctionDate": "2026-12-17",
     "detailUrl": "https://bankauctions.in/auction/house-at-ali-bagh-tolichowki-shaikpet-village-hyderabad/",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -1901,7 +1466,7 @@
     "reservePrice": 71.0,
     "auctionDate": "2026-12-18",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential house-hyderabad-244465",
-    "scrapedAt": "2026-12-10T15:35:10+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1916,7 +1481,7 @@
     "reservePrice": 35.0,
     "auctionDate": "2026-12-18",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential flat-kakinada-244640",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1946,7 +1511,7 @@
     "reservePrice": 31.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-bapatla-244893",
-    "scrapedAt": "2026-12-09T13:03:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1961,7 +1526,7 @@
     "reservePrice": 72.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-244891",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1976,7 +1541,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-west godavari district-244892",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -1991,7 +1556,7 @@
     "reservePrice": 1650000.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://bankauctions.in/auction/shop-at-a-p-housing-board-colony-bhavanipuram-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2006,7 +1571,7 @@
     "reservePrice": 1650000.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://bankauctions.in/auction/shop-at-bhavanipuram-ntr-district-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2021,7 +1586,7 @@
     "reservePrice": 3950000.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://bankauctions.in/auction/residential-flat-at-chuttugunta-circle-sitarampuram-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:55+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2036,7 +1601,7 @@
     "reservePrice": 2450000.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-bhuvanapalli-nidamarru-west-godavari/",
-    "scrapedAt": "2026-12-09T13:03:59+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2051,7 +1616,7 @@
     "reservePrice": 5450000.0,
     "auctionDate": "2026-12-19",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-k-t-road-near-vagu-center-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2066,7 +1631,7 @@
     "reservePrice": 21500000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/house-at-bharath-nagar-colony-ramachandrapuram-medak/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2081,7 +1646,7 @@
     "reservePrice": 20500000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/flat-at-bholakpur-secunderabad-telangana-state/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2096,7 +1661,7 @@
     "reservePrice": 3600000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/flat-at-rbi-colony-kothapet-village-uppal-revenue-mandal-medchal-malkajgiri-district/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2111,7 +1676,7 @@
     "reservePrice": 5600000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/flat-at-medchal-village-municipality-medchal-malkajgiri-dist-telangana/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2126,7 +1691,7 @@
     "reservePrice": 5500000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/plot-at-srinivasa-nagar-ismailkhanguda-village-medchal-malkajgiri/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2141,7 +1706,7 @@
     "reservePrice": 3000000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/plot-at-boduppal-village-and-municipality-medipally-mandal-medchal-malkajgiri-dist/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2156,7 +1721,7 @@
     "reservePrice": 30000000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/house-at-situated-at-bachupally-village-and-mandal-medchal-malkajgiri-district/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2186,7 +1751,7 @@
     "reservePrice": 30000000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/flat-at-kothaguda-village-serilingampally-mandal-in-ghmc-circle-ranga-reddy-district-2/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2201,7 +1766,7 @@
     "reservePrice": 6700000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/flat-at-patigadda-begumpet-secunderabad/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2216,7 +1781,7 @@
     "reservePrice": 3000000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/house-at-marripallyguda-village-and-grampanchayat-ghatkesar-mandal-medchal-malkajgiri-district/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2231,7 +1796,7 @@
     "reservePrice": 2300000.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://bankauctions.in/auction/house-at-housing-board-colony-keerthinagar-colony-gorrekunta/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2246,7 +1811,7 @@
     "reservePrice": 26.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-vellore-246834",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2261,7 +1826,7 @@
     "reservePrice": 56.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential house-hyderabad-244901",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2276,7 +1841,7 @@
     "reservePrice": 17.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential flat-indore-245932",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2291,7 +1856,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential house-ranga reddy-244912",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2306,7 +1871,67 @@
     "reservePrice": 70.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential house-warangal-244915",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:36+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:indusind-bank-auctions-for-residential-property-in-guntur-andhra-pradesh-2ikf0pl8po",
+    "source": "eauctiondekho",
+    "auctionId": "indusind-bank-auctions-for-residential-property-in-guntur-andhra-pradesh-2ikf0pl8po",
+    "bankName": "IndusInd Bank",
+    "propertyType": "Residential",
+    "city": "Guntur",
+    "district": "Guntur",
+    "state": "Andhra Pradesh",
+    "reservePrice": 80.0,
+    "auctionDate": "2026-12-22",
+    "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-247036",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:indusind-bank-auctions-for-residential-property-in-guntur-andhra-pradesh-ptj61xjsvd",
+    "source": "eauctiondekho",
+    "auctionId": "indusind-bank-auctions-for-residential-property-in-guntur-andhra-pradesh-ptj61xjsvd",
+    "bankName": "IndusInd Bank",
+    "propertyType": "Residential",
+    "city": "Guntur",
+    "district": "Guntur",
+    "state": "Andhra Pradesh",
+    "reservePrice": 59.0,
+    "auctionDate": "2026-12-22",
+    "detailUrl": "https://www.bankeauctions.com/immovable-plot-guntur-247022",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:indusind-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-fpwj4jakb0",
+    "source": "eauctiondekho",
+    "auctionId": "indusind-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-fpwj4jakb0",
+    "bankName": "IndusInd Bank",
+    "propertyType": "Residential",
+    "city": "Krishna",
+    "district": "Krishna",
+    "state": "Andhra Pradesh",
+    "reservePrice": 55.0,
+    "auctionDate": "2026-12-22",
+    "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-247018",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:indusind-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-rybez74yeh",
+    "source": "eauctiondekho",
+    "auctionId": "indusind-bank-auctions-for-residential-property-in-krishna-andhra-pradesh-rybez74yeh",
+    "bankName": "IndusInd Bank",
+    "propertyType": "Residential",
+    "city": "Krishna",
+    "district": "Krishna",
+    "state": "Andhra Pradesh",
+    "reservePrice": 37.0,
+    "auctionDate": "2026-12-22",
+    "detailUrl": "https://www.bankeauctions.com/immovable-land-guntur-247045",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2321,7 +1946,7 @@
     "reservePrice": 2.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-floor-secunderabad-246906",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2336,7 +1961,7 @@
     "reservePrice": 9.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-palakkad-246327",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2351,7 +1976,7 @@
     "reservePrice": 27.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-palakkad-246342",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2366,7 +1991,7 @@
     "reservePrice": 16.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-palakkad-246334",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:27+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2381,7 +2006,7 @@
     "reservePrice": 6.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/immovable-residential vacant land-west godavari district-245171",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2396,7 +2021,7 @@
     "reservePrice": 8.0,
     "auctionDate": "2026-12-22",
     "detailUrl": "https://www.bankeauctions.com/movable-vehicle-hyderabad-246959",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2591,7 +2216,7 @@
     "reservePrice": 4100000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-kolluru-guntur/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2606,7 +2231,7 @@
     "reservePrice": 7000000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-gurazala-guntur/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2621,7 +2246,7 @@
     "reservePrice": 10500000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-kadapa-rayachoti/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2636,7 +2261,7 @@
     "reservePrice": 10500000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-spsr-nellore-nellore-bit-2-area/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2651,7 +2276,7 @@
     "reservePrice": 1700000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-katheru-rajahmundry-east-godavari-2/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2666,7 +2291,7 @@
     "reservePrice": 4350000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/plot-at-racherla-prakasam-anamanapalli/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2681,7 +2306,7 @@
     "reservePrice": 6700000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/house-at-gannavaram-krishna-vijayawada/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2696,7 +2321,7 @@
     "reservePrice": 5000000.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://bankauctions.in/auction/house-at-gannavaram-krishna/",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -2711,7 +2336,7 @@
     "reservePrice": 51.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kottayam-245666",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2726,7 +2351,7 @@
     "reservePrice": 1.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-godavari-247002",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2741,7 +2366,7 @@
     "reservePrice": 88.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://www.bankeauctions.com/immovable-land and building-ranga reddy-246440",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2756,7 +2381,22 @@
     "reservePrice": 50.0,
     "auctionDate": "2026-12-23",
     "detailUrl": "https://www.bankeauctions.com/immovable-office-kolkata-245062",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-gq1j2ejc97",
+    "source": "eauctiondekho",
+    "auctionId": "union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-gq1j2ejc97",
+    "bankName": "Union Bank of India",
+    "propertyType": "Vehicle Auctions",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 7.0,
+    "auctionDate": "2026-12-23",
+    "detailUrl": "https://www.bankeauctions.com/movable-vehicle-hyderabad-247014",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2786,7 +2426,7 @@
     "reservePrice": 25.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kadayanalur-246337",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2801,7 +2441,7 @@
     "reservePrice": 22.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-narayanpet-246316",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2816,7 +2456,7 @@
     "reservePrice": 22.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-flat-ghaziabad-245291",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2831,7 +2471,7 @@
     "reservePrice": 17.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-flat-ghaziabad-245288",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2846,7 +2486,7 @@
     "reservePrice": 1.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-office-secunderabad-246994",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2861,7 +2501,7 @@
     "reservePrice": 10.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-thiruvananthapuram-246018",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -2876,8 +2516,23 @@
     "reservePrice": 45980000.0,
     "auctionDate": "2026-12-24",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-golla-basthi-patancheru-medak-dist/",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankauctions"
+  },
+  {
+    "id": "eauctiondekho:union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-kscbd0kual",
+    "source": "eauctiondekho",
+    "auctionId": "union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-kscbd0kual",
+    "bankName": "Union Bank of India",
+    "propertyType": "Vehicle Auctions",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 2.0,
+    "auctionDate": "2026-12-24",
+    "detailUrl": "https://www.bankeauctions.com/movable-vehicle-hyderabad-247083",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
+    "listingPortal": "bankeauctions"
   },
   {
     "id": "eauctiondekho:residential-auction-for-house-in-jangaon-telangana-lf5marxfm2",
@@ -2891,7 +2546,7 @@
     "reservePrice": 52.0,
     "auctionDate": "2026-12-27",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12818",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -2906,7 +2561,7 @@
     "reservePrice": 38.0,
     "auctionDate": "2026-12-27",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12819",
-    "scrapedAt": "2026-12-10T15:34:52+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -2921,7 +2576,37 @@
     "reservePrice": 30.0,
     "auctionDate": "2026-12-27",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12814",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
+    "listingPortal": "auctionfocus"
+  },
+  {
+    "id": "eauctiondekho:residential-auction-for-plot-in-jangaon-telangana-9uzv80s1d5",
+    "source": "eauctiondekho",
+    "auctionId": "residential-auction-for-plot-in-jangaon-telangana-9uzv80s1d5",
+    "bankName": "Cholamandalam Investment And Finance Company Limited",
+    "propertyType": "Residential",
+    "city": "Jangaon",
+    "district": "Jangaon",
+    "state": "Telangana",
+    "reservePrice": 50.0,
+    "auctionDate": "2026-12-27",
+    "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12821",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
+    "listingPortal": "auctionfocus"
+  },
+  {
+    "id": "eauctiondekho:residential-auction-for-plot-in-karimnagar-telangana-hs2e178r8z",
+    "source": "eauctiondekho",
+    "auctionId": "residential-auction-for-plot-in-karimnagar-telangana-hs2e178r8z",
+    "bankName": "Cholamandalam Investment And Finance Company Limited",
+    "propertyType": "Residential",
+    "city": "Karimnagar",
+    "district": "Karimnagar",
+    "state": "Telangana",
+    "reservePrice": 25.0,
+    "auctionDate": "2026-12-27",
+    "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12822",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -2936,7 +2621,7 @@
     "reservePrice": 72.0,
     "auctionDate": "2026-12-27",
     "detailUrl": "https://auctionfocus.in/ViewAuctionDetail.aspx?AuctionDetailId=12820",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "auctionfocus"
   },
   {
@@ -3071,7 +2756,7 @@
     "reservePrice": 34.0,
     "auctionDate": "2026-12-28",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-vizianagaram-246743",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3086,7 +2771,7 @@
     "reservePrice": 13.0,
     "auctionDate": "2026-12-28",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-krishna distt-246785",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3101,7 +2786,7 @@
     "reservePrice": 11.0,
     "auctionDate": "2026-12-28",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-prakasam district-246782",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3116,7 +2801,7 @@
     "reservePrice": 42126000.0,
     "auctionDate": "2026-12-28",
     "detailUrl": "https://bankauctions.in/auction/industrial-land-and-building-at-ongole/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:24+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3131,7 +2816,22 @@
     "reservePrice": 73.0,
     "auctionDate": "2026-12-28",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-rangareddy-245435",
-    "scrapedAt": "2026-12-10T15:35:06+00:00",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-s92toc9pig",
+    "source": "eauctiondekho",
+    "auctionId": "union-bank-of-india-auctions-for-vehicle-auctions-property-in-hyderabad-telangana-s92toc9pig",
+    "bankName": "Union Bank of India",
+    "propertyType": "Vehicle Auctions",
+    "city": "Hyderabad",
+    "district": "Hyderabad",
+    "state": "Telangana",
+    "reservePrice": 20.0,
+    "auctionDate": "2026-12-28",
+    "detailUrl": "https://www.bankeauctions.com/movable-vehicle-hyderabad-247097",
+    "scrapedAt": "2026-12-11T16:43:34+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3401,7 +3101,7 @@
     "reservePrice": 2000000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-tirupati-district-t-ramachandrapuram-mandal-chuttagunta-ramapuram-village/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3416,7 +3116,7 @@
     "reservePrice": 2000000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-tirupati-district-chuttagunta-ramapuram-village/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3431,7 +3131,7 @@
     "reservePrice": 11000000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-mahendrawada-gram-panchayathi-east-godavari-district/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3446,7 +3146,7 @@
     "reservePrice": 11800000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/flat-at-s-p-s-r-nellore-district-district-nellore/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3461,7 +3161,7 @@
     "reservePrice": 2100000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/flat-at-vaviletipadu-sri-potti-sriramulu-nellore-registration-district/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3476,7 +3176,7 @@
     "reservePrice": 3500000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/plot-at-indiranagar-ambedkar-nagar-area-situated-at-village-of-iskapalem-dist-nellore/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3491,7 +3191,7 @@
     "reservePrice": 14400000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-akividu-west-godavari-district/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3506,7 +3206,7 @@
     "reservePrice": 2000000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/flat-at-village-kanuru-penamaluru-mandal-patamata-vijaywada-dist-krishna/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3521,7 +3221,7 @@
     "reservePrice": 5000000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-ntr-district-vijayawada-town-pezzoni-peta-ramaswamy-nadar-st-new-pcm-church/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3536,7 +3236,7 @@
     "reservePrice": 4550000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/site-at-bheemunipatnam-visakhapatnam/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3551,7 +3251,7 @@
     "reservePrice": 4550000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/flat-at-kummaripalem-villagebheemunipatnam-visakhapatnam-district/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3566,7 +3266,7 @@
     "reservePrice": 4550000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/site-at-kummaripalem-bheemunipatnam-visakhapatnam/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3581,7 +3281,7 @@
     "reservePrice": 4150000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-pedagummuluru-rayavaram-nakkapalli-visakhapatnam/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3596,7 +3296,7 @@
     "reservePrice": 6050000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/house-at-kothuru-thummapala-visakhapatnam/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3611,7 +3311,7 @@
     "reservePrice": 4550000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/flat-at-and-vuda-kummaripalem-village-bheemunipatnam/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3626,7 +3326,7 @@
     "reservePrice": 4.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kannur-245604",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3641,7 +3341,67 @@
     "reservePrice": 29.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://www.bankeauctions.com/immovable-land-kannur-245765",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-h48bi76og8",
+    "source": "eauctiondekho",
+    "auctionId": "lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-h48bi76og8",
+    "bankName": "LIC Housing Finance Ltd",
+    "propertyType": "Residential",
+    "city": "Vizianagaram",
+    "district": "Vizianagaram",
+    "state": "Andhra Pradesh",
+    "reservePrice": 11.0,
+    "auctionDate": "2026-12-29",
+    "detailUrl": "https://www.bankeauctions.com/immovable-land-vizianagaram-246022",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-o1oekz5mck",
+    "source": "eauctiondekho",
+    "auctionId": "lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-o1oekz5mck",
+    "bankName": "LIC Housing Finance Ltd",
+    "propertyType": "Residential",
+    "city": "Vizianagaram",
+    "district": "Vizianagaram",
+    "state": "Andhra Pradesh",
+    "reservePrice": 28.0,
+    "auctionDate": "2026-12-29",
+    "detailUrl": "https://www.bankeauctions.com/immovable-plot-vizianagaram-246020",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-qtf14t2if4",
+    "source": "eauctiondekho",
+    "auctionId": "lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-qtf14t2if4",
+    "bankName": "LIC Housing Finance Ltd",
+    "propertyType": "Residential",
+    "city": "Vizianagaram",
+    "district": "Vizianagaram",
+    "state": "Andhra Pradesh",
+    "reservePrice": 28.0,
+    "auctionDate": "2026-12-29",
+    "detailUrl": "https://www.bankeauctions.com/immovable-residential flat-vizianagaram-246011",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
+    "listingPortal": "bankeauctions"
+  },
+  {
+    "id": "eauctiondekho:lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-uim9703vhl",
+    "source": "eauctiondekho",
+    "auctionId": "lic-housing-finance-ltd-auctions-for-residential-property-in-vizianagaram-andhra-pradesh-uim9703vhl",
+    "bankName": "LIC Housing Finance Ltd",
+    "propertyType": "Residential",
+    "city": "Vizianagaram",
+    "district": "Vizianagaram",
+    "state": "Andhra Pradesh",
+    "reservePrice": 28.0,
+    "auctionDate": "2026-12-29",
+    "detailUrl": "https://www.bankeauctions.com/immovable-flat-vizianagaram-246015",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankeauctions"
   },
   {
@@ -3656,7 +3416,7 @@
     "reservePrice": 1566000.0,
     "auctionDate": "2026-12-29",
     "detailUrl": "https://bankauctions.in/auction/land-and-building-at-bapatla-district-cherukupalli-mandal-arumbaka-village/",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "bankauctions"
   },
   {
@@ -3926,7 +3686,7 @@
     "reservePrice": 5600000.0,
     "auctionDate": "2027-01-29",
     "detailUrl": "https://drt.auctiontiger.net/EPROC/viewauction/383206/3/0",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "drt-auctiontiger-net"
   },
   {
@@ -3941,7 +3701,7 @@
     "reservePrice": null,
     "auctionDate": "2027-03-31",
     "detailUrl": "https://www.eauctions.co.in/Dashboard/AuctionDetails?api_key=QytTSGF4ekEwWkZEZERNRHN1SG03Zz09",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "eauctions-co-in"
   },
   {
@@ -3956,7 +3716,7 @@
     "reservePrice": 2457095.0,
     "auctionDate": "2027-03-31",
     "detailUrl": "https://www.eauctions.co.in/Dashboard/AuctionDetails?api_key=YytQdFVsSTlrWm5ubzFVVU5XU25ZUT09",
-    "scrapedAt": "2026-12-10T15:34:49+00:00",
+    "scrapedAt": "2026-12-11T16:43:21+00:00",
     "listingPortal": "eauctions-co-in"
   }
 ]
