@@ -17,6 +17,7 @@ export const maxDuration = 30;
 const DEFAULT_AUCTIONS_URL =
   "https://raw.githubusercontent.com/sathwik227/auction-dashboard/main/data/auctions.json";
 const DEFAULT_GITHUB_REPO = "sathwik227/auction-dashboard";
+const DEFAULT_DASHBOARD_URL = "https://bank-auction-list.vercel.app";
 
 interface TelegramUpdate {
   message?: {
@@ -208,7 +209,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const dashboardUrl = process.env.DASHBOARD_URL?.trim();
+  const dashboardUrl =
+    process.env.DASHBOARD_URL?.trim() || DEFAULT_DASHBOARD_URL;
 
   if (command === "help") {
     await sendTelegram(botToken, chatId, buildHelpMessage());

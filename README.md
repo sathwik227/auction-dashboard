@@ -85,13 +85,13 @@ The Next.js app includes a serverless webhook route at `dashboard/src/app/api/te
 
 1. **Add Environment Variables in Vercel** (Project → **Settings → Environment Variables**):
    - `TELEGRAM_BOT_TOKEN` = your bot token
-   - `TELEGRAM_CHAT_ID` = your group chat ID (e.g. `-5145638194`)
+   - `TELEGRAM_CHAT_ID` = your group chat ID (e.g. `-1001234567890`)
    - `TELEGRAM_WEBHOOK_SECRET` = any random secret string (e.g. `my_random_secret_123`)
    - `GITHUB_TOKEN` *(optional, for `/refresh`)* = GitHub fine-grained PAT with **Actions: Read & Write** on this repo
    - `DASHBOARD_URL` *(optional)* = your Vercel URL
 2. **Register the webhook with Telegram** (run once after deploying to Vercel):
    ```bash
-   curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<YOUR-VERCEL-DOMAIN>/api/telegram&secret_token=<YOUR-SECRET>"
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://bank-auction-list.vercel.app/api/telegram&secret_token=<YOUR-SECRET>"
    ```
 3. **Register commands in `@BotFather`** (`/setcommands` → select your bot → paste):
    ```text

@@ -26,6 +26,7 @@ logger = logging.getLogger("notifier")
 TELEGRAM_API_BASE = "https://api.telegram.org"
 MAX_MESSAGE_CHARS = 3800
 STATE_ORDER = ("Telangana", "Andhra Pradesh")
+DEFAULT_DASHBOARD_URL = "https://bank-auction-list.vercel.app"
 
 
 def _send_telegram_message(bot_token: str, chat_id: str, text: str) -> bool:
@@ -239,7 +240,7 @@ def notify_if_configured(
 
     notify_initial = os.environ.get("TELEGRAM_NOTIFY_INITIAL", "false").strip().lower() == "true"
     notify_empty = os.environ.get("TELEGRAM_NOTIFY_EMPTY", "true").strip().lower() == "true"
-    dashboard_url = os.environ.get("DASHBOARD_URL", "").strip()
+    dashboard_url = os.environ.get("DASHBOARD_URL", "").strip() or DEFAULT_DASHBOARD_URL
     try:
         max_items = int(os.environ.get("TELEGRAM_MAX_ITEMS", "50"))
     except ValueError:
