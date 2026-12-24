@@ -6,7 +6,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-ALLOWED_SOURCES = frozenset({"eauctiondekho", "baanknet"})
+ALLOWED_SOURCES = frozenset({"findauction"})
 IST = timezone(timedelta(hours=5, minutes=30))
 
 AP_TS_STATES = {
@@ -14,6 +14,7 @@ AP_TS_STATES = {
     "ap",
     "telangana",
     "ts",
+    "tg",
 }
 
 AP_TS_DISTRICT_HINTS = {
@@ -105,7 +106,7 @@ def normalize_state(state: str | None) -> str:
     low = s.lower()
     if low in ("ap", "andhra pradesh"):
         return "Andhra Pradesh"
-    if low in ("ts", "telangana"):
+    if low in ("ts", "tg", "telangana"):
         return "Telangana"
     return s
 
@@ -143,16 +144,31 @@ def parse_inr_price(text: str | None) -> float | None:
 def parse_auction_date(text: str | None) -> str | None:
     if not text:
         return None
-    text = text.strip()
-    match = re.search(r"(\d{4}-\d{2}-\d{2})", text)
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    match = re.search(r"(\d{4}-\d{2}-\d{2})", cleaned)
     if match:
         return match.group(1)
-    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d %H:%M:%S"):
+    for fmt in ("%d %b %Y", "%d %B %Y", "%d-%m-%Y", "%d/%m/%Y"):
         try:
-            return datetime.strptime(text[:19], fmt).date().isoformat()
+            return datetime.strptime(cleaned, fmt).date().isoformat()
         except ValueError:
             continue
-    return None
+    try:
+        return datetime.strptime(cleaned[:19], "%Y-%m-%d %H:%M:%S").date().isoformat()
+    except ValueError:
+        return None
+
+
+def format_inr_short(value: float | None) -> str:
+    if value is None:
+        return "N/A"
+    if value >= 1e7:
+        cr = value / 1e7
+        return f"₹{int(cr)} Cr" if cr.is_integer() else f"₹{cr:.2f} Cr"
+    if value >= 1e5:
+        lakh = value / 1e5
+        return f"₹{int(lakh)} Lakh" if lakh.is_integer() else f"₹{lakh:.2f} Lakh"
+    return f"₹{int(round(value)):,}"
 
 
 def make_record(
@@ -168,6 +184,10 @@ def make_record(
     auction_date: str | None,
     detail_url: str | None,
     listing_portal: str | None = None,
+    title: str | None = None,
+    area: str | None = None,
+    emd: str | None = None,
+    possession: str | None = None,
 ) -> dict[str, Any]:
     portal_id = auction_id
     record: dict[str, Any] = {
@@ -184,8 +204,16 @@ def make_record(
         "detailUrl": detail_url,
         "scrapedAt": utc_now_iso(),
     }
-    if listing_portal:
+    if listing_portal and listing_portal.strip():
         record["listingPortal"] = listing_portal.strip()
+    if title and title.strip():
+        record["title"] = title.strip()
+    if area and area.strip():
+        record["area"] = area.strip()
+    if emd and emd.strip():
+        record["emd"] = emd.strip()
+    if possession and possession.strip():
+        record["possession"] = possession.strip()
     return record
 
 

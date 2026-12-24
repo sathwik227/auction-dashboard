@@ -336,7 +336,7 @@ export function FilterBar({
             )}
             {filters.query && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
-                Search: "{filters.query}"
+                Search: &quot;{filters.query}&quot;
                 <button type="button" onClick={() => set({ query: "" })} className="hover:text-indigo-900">
                   ×
                 </button>

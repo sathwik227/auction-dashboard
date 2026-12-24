@@ -1,6 +1,6 @@
 import type { AuctionRecord } from "./types";
 
-const ALLOWED_SOURCES = new Set<string>(["eauctiondekho", "baanknet"]);
+const ALLOWED_SOURCES = new Set<string>(["findauction"]);
 
 export function todayIstDateString(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
@@ -76,11 +76,14 @@ export function filterAuctions(
     const haystack = [
       item.id,
       item.auctionId,
+      item.title ?? "",
       item.bankName,
       item.city,
       item.district,
       item.state,
       item.propertyType,
+      item.possession ?? "",
+      item.area ?? "",
       item.source,
     ]
       .join(" ")

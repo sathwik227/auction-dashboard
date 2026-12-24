@@ -1,58 +1,60 @@
-# Bank Auction Dashboard
+# Bank Auction Dashboard (TG & AP Commercial)
 
-Monorepo for scraping bank property auctions in **Andhra Pradesh** and **Telangana**, committing JSON data daily via GitHub Actions, and viewing results in a Next.js dashboard.
+Monorepo for scraping **commercial** bank property auctions in **Telangana** and **Andhra Pradesh** from [FindAuction](https://findauction.in) (no login required), sending **Telegram group alerts** for newly listed properties, and browsing all upcoming listings in a Next.js dashboard.
 
 ## Project layout
 
-- `scraper/` — Python scraper (`requests` + JSON APIs)
-- `data/auctions.json` — scraped listings (committed by CI)
+- `scraper/scraper.py` — Python scraper (`requests` + `beautifulsoup4`) targeting FindAuction public commercial pages for Telangana and Andhra Pradesh
+- `scraper/notifier.py` — Telegram group notifier for newly discovered listings
+- `data/auctions.json` — scraped upcoming commercial listings (committed by CI)
 - `dashboard/` — Next.js + Tailwind UI
-- `.github/workflows/scraper.yml` — daily scraper automation
+- `.github/workflows/scraper.yml` — twice-daily scraper & Telegram alert automation
+
+## Telegram Group Alerts Setup (for you & your friend)
+
+1. **Create a bot:** Message `@BotFather` on Telegram → `/newbot` → copy the **Bot Token**.
+2. **Create a group:** Create a Telegram group, add your friend and your new bot to it.
+3. **Get the Group Chat ID:**
+   - Send a message in the group (e.g., `/start` or `hello`).
+   - Open `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates` in your browser.
+   - Look for `"chat":{"id":-100...}` (group IDs start with `-` or `-100`).
+4. **Add GitHub Secrets:** In your GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**, add:
+   - `TELEGRAM_BOT_TOKEN` = your bot token
+   - `TELEGRAM_CHAT_ID` = your group chat ID (e.g., `-1001234567890`)
+   - `DASHBOARD_URL` *(optional)* = your deployed Vercel dashboard URL
+
+To test locally before pushing:
+
+```powershell
+$env:TELEGRAM_BOT_TOKEN='123456:ABC...'
+$env:TELEGRAM_CHAT_ID='-1001234567890'
+python scraper/notifier.py --test
+```
+
+> **First-run protection:** When `data/auctions.json` has no prior `findauction` records, the notifier sends a single initialization summary instead of flooding the group with hundreds of existing listings. Set `TELEGRAM_NOTIFY_INITIAL=true` only if you explicitly want the entire initial batch sent.
 
 ## Local scraper
 
-```bash
+```powershell
 cd C:\tempProj\auction-dashboard
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r scraper/requirements.txt
-python scraper/scraper.py
+
+# Scrape (skipping Telegram)
+python scraper/scraper.py --no-notify
+
+# Full backfill (all pages)
+$env:SCRAPER_MAX_PAGES='50'
+python scraper/scraper.py --no-notify
 ```
 
-Output: `data/auctions.json`
-
-### Pagination
-
-The scraper reads **`SCRAPER_MAX_PAGES`** (per state, per source). Default is **5**.
-
-| Run type | Suggested value |
-|----------|-----------------|
-| **First backfill** | `300` (or `0` = no cap until API ends) |
-| **Daily incremental** | `2`–`5` (new listings appear on first pages) |
-
-PowerShell examples:
-
-```powershell
-# Full backfill once
-$env:SCRAPER_MAX_PAGES='300'
-python scraper/scraper.py
-
-# Quick daily-style run
-$env:SCRAPER_MAX_PAGES='5'
-python scraper/scraper.py
-```
-
-Merged output keeps existing rows by `id`, drops legacy sources (`mstc`, `ibapi`, etc.), and **only keeps auctions with `auctionDate` on or after today (IST)**.
-
-### Dashboard labels
-
-- **Badge** on each tile = where data was scraped (`eauctiondekho` or `baanknet`).
-- **Button** opens the official listing URL from the API (`noticeLink` or BaankNet property detail). The button text shows the destination (hostname or `listingPortal`), which may differ from the badge when eAuctionDekho links to another portal.
+Output: `data/auctions.json` (only keeps `findauction` commercial records with `auctionDate` on or after today IST).
 
 ## GitHub Actions
 
 - Workflow: `.github/workflows/scraper.yml`
-- Schedule: `30 1 * * *` UTC = **7:00 AM IST** with **`SCRAPER_MAX_PAGES=5`**
+- Schedule: `30 1,13 * * *` UTC = **7:00 AM & 7:00 PM IST** with **`SCRAPER_MAX_PAGES=5`**
 - **Full backfill:** Actions → *Daily auction scraper* → *Run workflow* → enable **Full backfill**
 - Requires `contents: write` so the bot can push JSON updates
 
@@ -77,15 +79,6 @@ Open http://localhost:3000
    `https://raw.githubusercontent.com/<owner>/<repo>/main/data/auctions.json`  
    so the site refreshes data without redeploying (ISR revalidate).
 
-## Data sources
-
-| Source | Portal | API |
-|--------|--------|-----|
-| `eauctiondekho` | [eauctiondekho.com](https://www.eauctiondekho.com) | `api.eauctiondekho.com/api/notices` |
-| `baanknet` | [baanknet.com](https://baanknet.com) | `POST .../property/detail/property-filter` |
-
-Scrapers are best-effort; API changes may require updates. Respect each site’s terms of use.
-
 ## Legal
 
-Use scraped data responsibly. This project is for informational purposes; verify auction details on official portals before bidding.
+Use scraped data responsibly. Your official FindAuction login is **not** used by the scraper—only log in manually on `findauction.in` when you want to inspect full bank notices for shortlisted properties.

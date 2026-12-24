@@ -1,4 +1,4 @@
-export type AuctionSource = "eauctiondekho" | "baanknet";
+export type AuctionSource = "findauction";
 
 export interface AuctionRecord {
   id: string;
@@ -13,6 +13,10 @@ export interface AuctionRecord {
   auctionDate: string | null;
   detailUrl: string | null;
   listingPortal?: string | null;
+  title?: string | null;
+  area?: string | null;
+  emd?: string | null;
+  possession?: string | null;
   scrapedAt: string;
 }
 

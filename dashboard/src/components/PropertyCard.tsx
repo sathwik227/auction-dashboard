@@ -8,13 +8,9 @@ const sourceStyles: Record<
   AuctionRecord["source"],
   { label: string; badgeClass: string }
 > = {
-  eauctiondekho: {
-    label: "eAuctionDekho",
-    badgeClass: "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs",
-  },
-  baanknet: {
-    label: "BaankNet",
-    badgeClass: "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs",
+  findauction: {
+    label: "FindAuction",
+    badgeClass: "bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-xs",
   },
 };
 
@@ -62,10 +58,36 @@ export function PropertyCard({ auction }: PropertyCardProps) {
           </span>
         </div>
 
-        {/* Bank Name */}
+        {/* Title & Bank Name */}
         <h3 className="text-lg font-bold leading-snug text-slate-900 group-hover:text-indigo-600 transition">
-          {auction.bankName || "Bank Property"}
+          {auction.title || auction.bankName || "Commercial Property"}
         </h3>
+        {auction.title && (
+          <p className="mt-1 text-sm font-semibold text-slate-600">
+            {auction.bankName || "Bank Property"}
+          </p>
+        )}
+
+        {/* Optional Metadata Pills (Possession, Area, EMD) */}
+        {(auction.possession || auction.area || auction.emd) && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {auction.possession && (
+              <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200/70">
+                {auction.possession}
+              </span>
+            )}
+            {auction.area && (
+              <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                {auction.area}
+              </span>
+            )}
+            {auction.emd && (
+              <span className="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 border border-amber-200/70">
+                {auction.emd}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Reserve Price Block */}
         <div className="my-3.5 rounded-xl bg-slate-50 p-3 border border-slate-100">

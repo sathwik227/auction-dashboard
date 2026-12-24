@@ -49,11 +49,11 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
 
   // Compute stat highlights
   const stats = useMemo(() => {
-    const eAuctionCount = initialRecords.filter(
-      (r) => r.source === "eauctiondekho",
+    const telanganaCount = initialRecords.filter(
+      (r) => r.state === "Telangana",
     ).length;
-    const baanknetCount = initialRecords.filter(
-      (r) => r.source === "baanknet",
+    const andhraCount = initialRecords.filter(
+      (r) => r.state === "Andhra Pradesh",
     ).length;
     const districtCount = uniqueSorted(
       initialRecords.map((r) => r.district),
@@ -61,8 +61,8 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
 
     return {
       total: initialRecords.length,
-      eAuctionCount,
-      baanknetCount,
+      telanganaCount,
+      andhraCount,
       districtCount,
     };
   }, [initialRecords]);
@@ -86,22 +86,30 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
             </span>
           </div>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            Bank Property Auctions
+            Commercial Bank Auctions
           </h1>
           <p className="mt-1 text-sm text-slate-600 sm:text-base">
-            Live and upcoming reserve-price auctions from eAuctionDekho and BaankNet.
+            Live and upcoming commercial reserve-price auctions from FindAuction.
           </p>
         </div>
 
         {/* Quick Stat Pill Cards */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <p className="text-xs font-medium text-slate-500">Total Properties</p>
+            <p className="text-xs font-medium text-slate-500">Total Commercial</p>
             <p className="text-lg font-bold text-slate-900">{stats.total}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <p className="text-xs font-medium text-slate-500">Districts Covered</p>
-            <p className="text-lg font-bold text-indigo-600">{stats.districtCount}</p>
+            <p className="text-xs font-medium text-slate-500">Telangana</p>
+            <p className="text-lg font-bold text-sky-600">{stats.telanganaCount}</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+            <p className="text-xs font-medium text-slate-500">Andhra Pradesh</p>
+            <p className="text-lg font-bold text-indigo-600">{stats.andhraCount}</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+            <p className="text-xs font-medium text-slate-500">Districts</p>
+            <p className="text-lg font-bold text-slate-800">{stats.districtCount}</p>
           </div>
         </div>
       </header>
