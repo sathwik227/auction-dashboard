@@ -10,6 +10,7 @@ import os
 import sys
 import time
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,7 @@ import requests
 SCRAPER_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRAPER_DIR))
 
-from utils import format_inr_short  # noqa: E402
+from utils import IST, format_inr_short  # noqa: E402
 
 logger = logging.getLogger("notifier")
 
@@ -104,11 +105,24 @@ def _group_and_sort(records: list[dict[str, Any]]) -> list[tuple[str, list[dict[
     return result
 
 
+def format_run_stamp(now: datetime | None = None) -> str:
+    """Format the current IST date, Morning/Afternoon/Evening period, and time."""
+    dt = now.astimezone(IST) if now is not None else datetime.now(IST)
+    if dt.hour < 12:
+        period = "Morning"
+    elif dt.hour < 16:
+        period = "Afternoon"
+    else:
+        period = "Evening"
+    return f"{dt.strftime('%d %b %Y')} · {period} ({dt.strftime('%I:%M %p')} IST)"
+
+
 def build_alert_messages(
     new_records: list[dict[str, Any]],
     *,
     max_items: int = 50,
     dashboard_url: str = "",
+    now: datetime | None = None,
 ) -> list[str]:
     """Build chunked HTML Telegram messages (each <= MAX_MESSAGE_CHARS)."""
     if not new_records:
@@ -118,7 +132,11 @@ def build_alert_messages(
     capped = new_records[:max_items] if max_items > 0 else new_records
     omitted = total_new - len(capped)
 
-    header = f"🏢 <b>{total_new} New Commercial Bank Auction{'s' if total_new != 1 else ''} (TG &amp; AP)</b>"
+    stamp = html.escape(format_run_stamp(now))
+    header = (
+        f"🏢 <b>{total_new} New Commercial Bank Auction{'s' if total_new != 1 else ''} (TG &amp; AP)</b>\n"
+        f"🕒 {stamp}"
+    )
     blocks: list[str] = [header]
 
     for state, items in _group_and_sort(capped):
@@ -162,17 +180,42 @@ def build_initial_summary_message(
     merged_records: list[dict[str, Any]],
     *,
     dashboard_url: str = "",
+    now: datetime | None = None,
 ) -> str:
     """Build a single initialization message to avoid flooding on first seed run."""
     tg_count = sum(1 for r in merged_records if r.get("state") == "Telangana")
     ap_count = sum(1 for r in merged_records if r.get("state") == "Andhra Pradesh")
+    stamp = html.escape(format_run_stamp(now))
     lines = [
         "🏢 <b>FindAuction Commercial Alerts Initialized</b>",
+        f"🕒 {stamp}",
         f"Tracking <b>{len(merged_records)}</b> upcoming commercial auctions:",
         f"• Telangana: <b>{tg_count}</b>",
         f"• Andhra Pradesh: <b>{ap_count}</b>",
         "",
         "Future runs will notify this group whenever new commercial properties are listed.",
+    ]
+    if dashboard_url.strip():
+        safe_url = html.escape(dashboard_url.strip(), quote=True)
+        lines.append(f'🔗 <a href="{safe_url}">Open Auction Dashboard</a>')
+    return "\n".join(lines)
+
+
+def build_no_new_message(
+    merged_records: list[dict[str, Any]],
+    *,
+    dashboard_url: str = "",
+    now: datetime | None = None,
+) -> str:
+    """Build a concise status message when a check finds no new listings."""
+    tg_count = sum(1 for r in merged_records if r.get("state") == "Telangana")
+    ap_count = sum(1 for r in merged_records if r.get("state") == "Andhra Pradesh")
+    stamp = html.escape(format_run_stamp(now))
+    lines = [
+        "ℹ️ <b>No new commercial bank auctions</b> found on FindAuction in this check.",
+        f"🕒 {stamp}",
+        f"Currently tracking <b>{len(merged_records)}</b> upcoming listings "
+        f"(Telangana: <b>{tg_count}</b>, Andhra Pradesh: <b>{ap_count}</b>).",
     ]
     if dashboard_url.strip():
         safe_url = html.escape(dashboard_url.strip(), quote=True)
@@ -195,6 +238,7 @@ def notify_if_configured(
         return 0
 
     notify_initial = os.environ.get("TELEGRAM_NOTIFY_INITIAL", "false").strip().lower() == "true"
+    notify_empty = os.environ.get("TELEGRAM_NOTIFY_EMPTY", "true").strip().lower() == "true"
     dashboard_url = os.environ.get("DASHBOARD_URL", "").strip()
     try:
         max_items = int(os.environ.get("TELEGRAM_MAX_ITEMS", "50"))
@@ -216,6 +260,13 @@ def notify_if_configured(
 
     new_records = [r for r in findauction_merged if r.get("id") not in existing_ids]
     if not new_records:
+        if notify_empty:
+            msg = build_no_new_message(findauction_merged, dashboard_url=dashboard_url)
+            ok = _send_telegram_message(bot_token, chat_id, msg)
+            if ok:
+                logger.info("Sent no-new-listings update to Telegram.")
+                return 1
+            return 0
         logger.info("No new FindAuction commercial listings to notify.")
         return 0
 

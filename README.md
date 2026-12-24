@@ -31,7 +31,7 @@ $env:TELEGRAM_CHAT_ID='-1001234567890'
 python scraper/notifier.py --test
 ```
 
-> **First-run protection:** When `data/auctions.json` has no prior `findauction` records, the notifier sends a single initialization summary instead of flooding the group with hundreds of existing listings. Set `TELEGRAM_NOTIFY_INITIAL=true` only if you explicitly want the entire initial batch sent.
+> **First-run protection:** When `data/auctions.json` has no prior `findauction` records, the notifier sends a single initialization summary instead of flooding the group with hundreds of existing listings. Set `TELEGRAM_NOTIFY_INITIAL=true` only if you explicitly want the entire initial batch sent. When a run finds no new listings, a brief status update is sent (set `TELEGRAM_NOTIFY_EMPTY=false` to disable).
 
 ## Local scraper
 
