@@ -79,6 +79,29 @@ Open http://localhost:3000
    `https://raw.githubusercontent.com/<owner>/<repo>/main/data/auctions.json`  
    so the site refreshes data without redeploying (ISR revalidate).
 
+## Telegram Group Commands (`/tg`, `/ap`, `/all`, `/refresh`)
+
+The Next.js app includes a serverless webhook route at `dashboard/src/app/api/telegram/route.ts` (free on Vercel's Hobby plan) so you can fetch listings on demand inside your Telegram group:
+
+1. **Add Environment Variables in Vercel** (Project → **Settings → Environment Variables**):
+   - `TELEGRAM_BOT_TOKEN` = your bot token
+   - `TELEGRAM_CHAT_ID` = your group chat ID (e.g. `-5145638194`)
+   - `TELEGRAM_WEBHOOK_SECRET` = any random secret string (e.g. `my_random_secret_123`)
+   - `GITHUB_TOKEN` *(optional, for `/refresh`)* = GitHub fine-grained PAT with **Actions: Read & Write** on this repo
+   - `DASHBOARD_URL` *(optional)* = your Vercel URL
+2. **Register the webhook with Telegram** (run once after deploying to Vercel):
+   ```bash
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<YOUR-VERCEL-DOMAIN>/api/telegram&secret_token=<YOUR-SECRET>"
+   ```
+3. **Register commands in `@BotFather`** (`/setcommands` → select your bot → paste):
+   ```text
+   tg - All upcoming Telangana commercial auctions
+   ap - All upcoming Andhra Pradesh commercial auctions
+   all - All upcoming TG & AP commercial auctions
+   refresh - Run live FindAuction scrape now
+   help - Show command list
+   ```
+
 ## Legal
 
 Use scraped data responsibly. Your official FindAuction login is **not** used by the scraper—only log in manually on `findauction.in` when you want to inspect full bank notices for shortlisted properties.
