@@ -1,8 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { detailLinkLabel, formatInr, formatInrShort } from "@/lib/auctions";
-import type { AuctionRecord } from "@/lib/types";
+import { detailLinkLabel, formatInr, formatInrShort, getRecordCategory } from "@/lib/auctions";
+import type { AuctionRecord, PropertyCategory } from "@/lib/types";
+
+const categoryStyles: Record<
+  PropertyCategory,
+  { label: string; badgeClass: string }
+> = {
+  Commercial: {
+    label: "Commercial",
+    badgeClass: "bg-sky-50 text-sky-700 border-sky-200/80",
+  },
+  Residential: {
+    label: "Residential",
+    badgeClass: "bg-violet-50 text-violet-700 border-violet-200/80",
+  },
+  Land: {
+    label: "Land & Plot",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+  },
+};
 
 const sourceStyles: Record<
   AuctionRecord["source"],
@@ -27,6 +45,8 @@ export function PropertyCard({ auction }: PropertyCardProps) {
   const [copied, setCopied] = useState(false);
 
   const badge = sourceStyles[auction.source] ?? defaultBadge;
+  const category = getRecordCategory(auction);
+  const categoryBadge = categoryStyles[category];
   const location = [auction.city, auction.district, auction.state]
     .filter(Boolean)
     .join(", ");
@@ -46,13 +66,20 @@ export function PropertyCard({ auction }: PropertyCardProps) {
   return (
     <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
       <div>
-        {/* Top Header Row: Source Badge & Property Type */}
+        {/* Top Header Row: Category & Property Type + Source Badge */}
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 border border-slate-200/60">
-            {auction.propertyType || "Property"}
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-semibold ${categoryBadge.badgeClass}`}
+            >
+              {categoryBadge.label}
+            </span>
+            <span className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200/60">
+              {auction.propertyType || "Property"}
+            </span>
+          </div>
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-wide ${badge.badgeClass}`}
+            className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-bold tracking-wide ${badge.badgeClass}`}
           >
             {badge.label}
           </span>

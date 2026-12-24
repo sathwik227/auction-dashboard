@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 ALLOWED_SOURCES = frozenset({"findauction"})
+VALID_CATEGORIES = ("Commercial", "Residential", "Land")
 IST = timezone(timedelta(hours=5, minutes=30))
 
 AP_TS_STATES = {
@@ -171,6 +172,17 @@ def format_inr_short(value: float | None) -> str:
     return f"₹{int(round(value)):,}"
 
 
+def normalize_category(category: str | None) -> str:
+    if not category:
+        return "Commercial"
+    low = category.strip().lower()
+    if low == "residential":
+        return "Residential"
+    if low == "land":
+        return "Land"
+    return "Commercial"
+
+
 def make_record(
     *,
     source: str,
@@ -183,6 +195,7 @@ def make_record(
     reserve_price: float | None,
     auction_date: str | None,
     detail_url: str | None,
+    category: str = "Commercial",
     listing_portal: str | None = None,
     title: str | None = None,
     area: str | None = None,
@@ -193,6 +206,7 @@ def make_record(
     record: dict[str, Any] = {
         "id": f"{source}:{portal_id}",
         "source": source,
+        "category": normalize_category(category),
         "auctionId": portal_id,
         "bankName": bank_name.strip(),
         "propertyType": property_type.strip() or "Unknown",
@@ -218,15 +232,27 @@ def make_record(
 
 
 def merge_records(existing: list[dict], incoming: list[dict]) -> list[dict]:
-    by_id: dict[str, dict] = {item["id"]: item for item in existing if item.get("id")}
+    by_id: dict[str, dict] = {}
+    for item in existing:
+        rid = item.get("id")
+        if not rid:
+            continue
+        norm = dict(item)
+        norm["category"] = normalize_category(norm.get("category"))
+        by_id[rid] = norm
+
     for item in incoming:
         rid = item.get("id")
         if not rid:
             continue
+        norm_in = dict(item)
+        norm_in["category"] = normalize_category(norm_in.get("category"))
         prev = by_id.get(rid)
         if not prev:
-            by_id[rid] = item
+            by_id[rid] = norm_in
             continue
-        if (item.get("scrapedAt") or "") >= (prev.get("scrapedAt") or ""):
-            by_id[rid] = item
+        if (norm_in.get("scrapedAt") or "") >= (prev.get("scrapedAt") or ""):
+            if prev.get("category") == "Commercial" and norm_in.get("category") != "Commercial":
+                norm_in["category"] = "Commercial"
+            by_id[rid] = norm_in
     return sorted(by_id.values(), key=lambda x: (x.get("auctionDate") or "", x.get("id") or ""))

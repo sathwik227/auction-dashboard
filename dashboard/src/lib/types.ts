@@ -1,8 +1,10 @@
 export type AuctionSource = "findauction";
+export type PropertyCategory = "Commercial" | "Residential" | "Land";
 
 export interface AuctionRecord {
   id: string;
   source: AuctionSource;
+  category?: PropertyCategory;
   auctionId: string;
   bankName: string;
   propertyType: string;
@@ -24,6 +26,7 @@ export type SortOption = "date-asc" | "price-asc" | "price-desc" | "bank-asc";
 
 export interface AuctionFilters {
   query: string;
+  category: string;
   state: string;
   district: string;
   propertyType: string;
@@ -34,6 +37,7 @@ export interface AuctionFilters {
 
 export const emptyFilters: AuctionFilters = {
   query: "",
+  category: "",
   state: "",
   district: "",
   propertyType: "",

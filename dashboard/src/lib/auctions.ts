@@ -1,6 +1,13 @@
-import type { AuctionRecord } from "./types";
+import type { AuctionRecord, PropertyCategory } from "./types";
 
 const ALLOWED_SOURCES = new Set<string>(["findauction"]);
+
+export function getRecordCategory(item: AuctionRecord): PropertyCategory {
+  if (item.category === "Residential" || item.category === "Land") {
+    return item.category;
+  }
+  return "Commercial";
+}
 
 export function todayIstDateString(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
@@ -44,6 +51,7 @@ export function filterAuctions(
   records: AuctionRecord[],
   filters: {
     query: string;
+    category?: string;
     state: string;
     district: string;
     propertyType: string;
@@ -55,6 +63,8 @@ export function filterAuctions(
   const q = filters.query.trim().toLowerCase();
 
   const filtered = records.filter((item) => {
+    const category = getRecordCategory(item);
+    if (filters.category && category !== filters.category) return false;
     if (filters.state && item.state !== filters.state) return false;
     if (filters.district && item.district !== filters.district) return false;
     if (
@@ -77,6 +87,7 @@ export function filterAuctions(
       item.id,
       item.auctionId,
       item.title ?? "",
+      category,
       item.bankName,
       item.city,
       item.district,

@@ -2,12 +2,18 @@ import fs from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 
-import { filterVisibleAuctions } from "@/lib/auctions";
+import { filterVisibleAuctions, getRecordCategory } from "@/lib/auctions";
 import {
+  buildDashboardCategoryUrl,
+  buildHelpKeyboard,
   buildHelpMessage,
   buildListingMessages,
+  escapeHtml,
+  filterByQueryArg,
   isAllowedChat,
   parseCommand,
+  type BotCommandName,
+  type InlineKeyboardMarkup,
 } from "@/lib/telegram";
 import type { AuctionRecord } from "@/lib/types";
 
@@ -18,6 +24,7 @@ const DEFAULT_AUCTIONS_URL =
   "https://raw.githubusercontent.com/sathwik227/auction-dashboard/main/data/auctions.json";
 const DEFAULT_GITHUB_REPO = "sathwik227/auction-dashboard";
 const DEFAULT_DASHBOARD_URL = "https://bank-auction-list.vercel.app";
+const OTHER_CAT_MAX_ITEMS = 15;
 
 interface TelegramUpdate {
   message?: {
@@ -27,6 +34,13 @@ interface TelegramUpdate {
   edited_message?: {
     text?: string;
     chat?: { id?: number | string };
+  };
+  callback_query?: {
+    id: string;
+    data?: string;
+    message?: {
+      chat?: { id?: number | string };
+    };
   };
 }
 
@@ -38,6 +52,7 @@ async function sendTelegram(
   botToken: string,
   chatId: number | string,
   htmlText: string,
+  replyMarkup?: InlineKeyboardMarkup,
 ): Promise<boolean> {
   try {
     const res = await fetch(
@@ -50,6 +65,7 @@ async function sendTelegram(
           text: htmlText,
           parse_mode: "HTML",
           disable_web_page_preview: true,
+          ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
         }),
       },
     );
@@ -62,6 +78,24 @@ async function sendTelegram(
   } catch (err) {
     console.error("Telegram sendMessage error:", err);
     return false;
+  }
+}
+
+async function answerCallbackQuery(
+  botToken: string,
+  callbackQueryId: string,
+): Promise<void> {
+  try {
+    await fetch(
+      `https://api.telegram.org/bot${botToken}/answerCallbackQuery`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ callback_query_id: callbackQueryId }),
+      },
+    );
+  } catch (err) {
+    console.error("Telegram answerCallbackQuery error:", err);
   }
 }
 
@@ -157,6 +191,116 @@ async function triggerGitHubRefresh(): Promise<{ ok: boolean; message: string }>
   }
 }
 
+function parseCallbackData(
+  data: string | undefined,
+): { command: BotCommandName; arg: string } | null {
+  if (!data || !data.startsWith("cmd:")) return null;
+  const parts = data.split(":");
+  const cmd = parts[1];
+  const arg = parts.slice(2).join(":");
+  if (
+    cmd === "tg" ||
+    cmd === "ap" ||
+    cmd === "all" ||
+    cmd === "residential" ||
+    cmd === "land" ||
+    cmd === "refresh" ||
+    cmd === "help"
+  ) {
+    return { command: cmd, arg };
+  }
+  return null;
+}
+
+async function handleCommand(
+  botToken: string,
+  chatId: number | string,
+  command: BotCommandName,
+  arg: string,
+  dashboardUrl: string,
+): Promise<void> {
+  if (command === "help") {
+    await sendTelegram(
+      botToken,
+      chatId,
+      buildHelpMessage(),
+      buildHelpKeyboard(dashboardUrl),
+    );
+    return;
+  }
+
+  if (command === "refresh") {
+    const result = await triggerGitHubRefresh();
+    await sendTelegram(botToken, chatId, result.message);
+    return;
+  }
+
+  const records = await loadFreshAuctions();
+
+  if (command === "tg" || command === "ap" || command === "all") {
+    const commercial = records.filter(
+      (r) => getRecordCategory(r) === "Commercial",
+    );
+    if (command === "tg") {
+      const tgRecords = commercial.filter((r) => r.state === "Telangana");
+      const msgs = buildListingMessages(tgRecords, {
+        heading: "🏢 <b>Telangana Commercial Bank Auctions</b>",
+        dashboardLink: buildDashboardCategoryUrl(
+          dashboardUrl,
+          "Commercial",
+          "Telangana",
+        ),
+      });
+      await sendChunked(botToken, chatId, msgs);
+      return;
+    }
+    if (command === "ap") {
+      const apRecords = commercial.filter((r) => r.state === "Andhra Pradesh");
+      const msgs = buildListingMessages(apRecords, {
+        heading: "🏢 <b>Andhra Pradesh Commercial Bank Auctions</b>",
+        dashboardLink: buildDashboardCategoryUrl(
+          dashboardUrl,
+          "Commercial",
+          "Andhra Pradesh",
+        ),
+      });
+      await sendChunked(botToken, chatId, msgs);
+      return;
+    }
+
+    const filtered = filterByQueryArg(commercial, arg);
+    const msgs = buildListingMessages(filtered.records, {
+      heading: `🏢 <b>Commercial Bank Auctions (${escapeHtml(filtered.label)})</b>`,
+      dashboardLink: buildDashboardCategoryUrl(
+        dashboardUrl,
+        "Commercial",
+        filtered.stateParam,
+      ),
+    });
+    await sendChunked(botToken, chatId, msgs);
+    return;
+  }
+
+  if (command === "residential" || command === "land") {
+    const category = command === "residential" ? "Residential" : "Land";
+    const icon = command === "residential" ? "🏠" : "🌾";
+    const titleLabel =
+      command === "residential" ? "Residential" : "Land &amp; Plot";
+    const pool = records.filter((r) => getRecordCategory(r) === category);
+    const filtered = filterByQueryArg(pool, arg);
+    const msgs = buildListingMessages(filtered.records, {
+      heading: `${icon} <b>${titleLabel} Bank Auctions (${escapeHtml(filtered.label)})</b>`,
+      dashboardLink: buildDashboardCategoryUrl(
+        dashboardUrl,
+        category,
+        filtered.stateParam,
+      ),
+      maxItems: OTHER_CAT_MAX_ITEMS,
+    });
+    await sendChunked(botToken, chatId, msgs);
+  }
+}
+
 export async function GET() {
   return NextResponse.json({
     ok: true,
@@ -185,6 +329,35 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const dashboardUrl =
+    process.env.DASHBOARD_URL?.trim() || DEFAULT_DASHBOARD_URL;
+
+  if (body.callback_query) {
+    const cb = body.callback_query;
+    const chatId = cb.message?.chat?.id;
+    if (botToken) {
+      await answerCallbackQuery(botToken, cb.id);
+    }
+    if (
+      chatId !== undefined &&
+      isAllowedChat(chatId, process.env.TELEGRAM_CHAT_ID) &&
+      botToken
+    ) {
+      const parsed = parseCallbackData(cb.data);
+      if (parsed) {
+        await handleCommand(
+          botToken,
+          chatId,
+          parsed.command,
+          parsed.arg,
+          dashboardUrl,
+        );
+      }
+    }
+    return NextResponse.json({ ok: true });
+  }
+
   const message = body.message ?? body.edited_message;
   const chatId = message?.chat?.id;
   if (!message || chatId === undefined) {
@@ -195,12 +368,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const command = parseCommand(message.text);
-  if (!command) {
+  const parsed = parseCommand(message.text);
+  if (!parsed) {
     return NextResponse.json({ ok: true });
   }
 
-  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
   if (!botToken) {
     console.error("TELEGRAM_BOT_TOKEN is not configured");
     return NextResponse.json(
@@ -209,43 +381,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const dashboardUrl =
-    process.env.DASHBOARD_URL?.trim() || DEFAULT_DASHBOARD_URL;
-
-  if (command === "help") {
-    await sendTelegram(botToken, chatId, buildHelpMessage());
-    return NextResponse.json({ ok: true });
-  }
-
-  if (command === "refresh") {
-    const result = await triggerGitHubRefresh();
-    await sendTelegram(botToken, chatId, result.message);
-    return NextResponse.json({ ok: true });
-  }
-
-  const records = await loadFreshAuctions();
-  if (command === "tg") {
-    const tgRecords = records.filter((r) => r.state === "Telangana");
-    const msgs = buildListingMessages(tgRecords, {
-      heading: "🏢 <b>Telangana Commercial Bank Auctions</b>",
-      dashboardUrl,
-    });
-    await sendChunked(botToken, chatId, msgs);
-  } else if (command === "ap") {
-    const apRecords = records.filter((r) => r.state === "Andhra Pradesh");
-    const msgs = buildListingMessages(apRecords, {
-      heading: "🏢 <b>Andhra Pradesh Commercial Bank Auctions</b>",
-      dashboardUrl,
-    });
-    await sendChunked(botToken, chatId, msgs);
-  } else if (command === "all") {
-    const msgs = buildListingMessages(records, {
-      heading:
-        "🏢 <b>All Upcoming Commercial Bank Auctions (TG &amp; AP)</b>",
-      dashboardUrl,
-    });
-    await sendChunked(botToken, chatId, msgs);
-  }
-
+  await handleCommand(
+    botToken,
+    chatId,
+    parsed.command,
+    parsed.arg,
+    dashboardUrl,
+  );
   return NextResponse.json({ ok: true });
 }

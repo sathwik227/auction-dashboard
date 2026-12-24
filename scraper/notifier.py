@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Telegram group notifier for newly discovered FindAuction commercial listings."""
+"""Telegram group notifier for FindAuction listings (Commercial detailed + Residential/Land summary)."""
 
 from __future__ import annotations
 
@@ -13,13 +13,14 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 import requests
 
 SCRAPER_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRAPER_DIR))
 
-from utils import IST, format_inr_short  # noqa: E402
+from utils import IST, format_inr_short, normalize_category  # noqa: E402
 
 logger = logging.getLogger("notifier")
 
@@ -118,11 +119,54 @@ def format_run_stamp(now: datetime | None = None) -> str:
     return f"{dt.strftime('%d %b %Y')} · {period} ({dt.strftime('%I:%M %p')} IST)"
 
 
+def _category_dashboard_link(
+    dashboard_url: str,
+    category: str,
+    state: str | None = None,
+) -> str:
+    base = (dashboard_url or DEFAULT_DASHBOARD_URL).strip().rstrip("/")
+    params: dict[str, str] = {"category": category}
+    if state:
+        params["state"] = state
+    return f"{base}/?{urlencode(params)}"
+
+
+def _build_other_categories_summary(
+    new_residential: list[dict[str, Any]],
+    new_land: list[dict[str, Any]],
+    dashboard_url: str = "",
+) -> str:
+    """Build a compact 1-line-per-category summary for new Residential & Land listings."""
+    if not new_residential and not new_land:
+        return ""
+
+    base_url = dashboard_url.strip() or DEFAULT_DASHBOARD_URL
+    lines = ["📊 <b>Also added in this run:</b>"]
+
+    for label, cat, items in (
+        ("Residential", "Residential", new_residential),
+        ("Land &amp; Plot", "Land", new_land),
+    ):
+        if not items:
+            continue
+        tg_n = sum(1 for r in items if r.get("state") == "Telangana")
+        ap_n = sum(1 for r in items if r.get("state") == "Andhra Pradesh")
+        tg_url = html.escape(_category_dashboard_link(base_url, cat, "Telangana"), quote=True)
+        ap_url = html.escape(_category_dashboard_link(base_url, cat, "Andhra Pradesh"), quote=True)
+        lines.append(
+            f'• {label}: <b>{len(items)} new</b> '
+            f'(<a href="{tg_url}">TG: {tg_n}</a> · <a href="{ap_url}">AP: {ap_n}</a>)'
+        )
+
+    return "\n".join(lines)
+
+
 def build_alert_messages(
     new_records: list[dict[str, Any]],
     *,
     max_items: int = 50,
     dashboard_url: str = "",
+    extra_summary: str = "",
     now: datetime | None = None,
 ) -> list[str]:
     """Build chunked HTML Telegram messages (each <= MAX_MESSAGE_CHARS)."""
@@ -148,13 +192,15 @@ def build_alert_messages(
     footer_lines: list[str] = []
     if omitted > 0:
         footer_lines.append(
-            f"\n<i>+{omitted} more new listing{'s' if omitted != 1 else ''} on the dashboard.</i>"
+            f"<i>+{omitted} more new listing{'s' if omitted != 1 else ''} on the dashboard.</i>"
         )
+    if extra_summary.strip():
+        footer_lines.append(extra_summary.strip())
     if dashboard_url.strip():
         safe_url = html.escape(dashboard_url.strip(), quote=True)
-        footer_lines.append(f'\n🔗 <a href="{safe_url}">Open Auction Dashboard</a>')
+        footer_lines.append(f'🔗 <a href="{safe_url}">Open Auction Dashboard</a>')
     if footer_lines:
-        blocks.append("\n".join(footer_lines))
+        blocks.append("\n\n".join(footer_lines))
 
     messages: list[str] = []
     current = ""
@@ -168,7 +214,6 @@ def build_alert_messages(
             if len(block) <= MAX_MESSAGE_CHARS:
                 current = block
             else:
-                # Single oversized block fallback: truncate cleanly
                 messages.append(block[: MAX_MESSAGE_CHARS - 3] + "...")
                 current = ""
 
@@ -184,17 +229,19 @@ def build_initial_summary_message(
     now: datetime | None = None,
 ) -> str:
     """Build a single initialization message to avoid flooding on first seed run."""
-    tg_count = sum(1 for r in merged_records if r.get("state") == "Telangana")
-    ap_count = sum(1 for r in merged_records if r.get("state") == "Andhra Pradesh")
+    comm = [r for r in merged_records if normalize_category(r.get("category")) == "Commercial"]
+    res_count = sum(1 for r in merged_records if normalize_category(r.get("category")) == "Residential")
+    land_count = sum(1 for r in merged_records if normalize_category(r.get("category")) == "Land")
+    tg_count = sum(1 for r in comm if r.get("state") == "Telangana")
+    ap_count = sum(1 for r in comm if r.get("state") == "Andhra Pradesh")
     stamp = html.escape(format_run_stamp(now))
     lines = [
-        "🏢 <b>FindAuction Commercial Alerts Initialized</b>",
+        "🏢 <b>FindAuction Alerts Initialized</b>",
         f"🕒 {stamp}",
-        f"Tracking <b>{len(merged_records)}</b> upcoming commercial auctions:",
-        f"• Telangana: <b>{tg_count}</b>",
-        f"• Andhra Pradesh: <b>{ap_count}</b>",
+        f"Tracking <b>{len(comm)}</b> upcoming Commercial auctions (TG: <b>{tg_count}</b>, AP: <b>{ap_count}</b>)",
+        f"Website also tracks <b>{res_count}</b> Residential &amp; <b>{land_count}</b> Land listings.",
         "",
-        "Future runs will notify this group whenever new commercial properties are listed.",
+        "Future runs will send detailed Commercial alerts plus a compact summary for Residential &amp; Land.",
     ]
     if dashboard_url.strip():
         safe_url = html.escape(dashboard_url.strip(), quote=True)
@@ -206,18 +253,25 @@ def build_no_new_message(
     merged_records: list[dict[str, Any]],
     *,
     dashboard_url: str = "",
+    extra_summary: str = "",
     now: datetime | None = None,
 ) -> str:
-    """Build a concise status message when a check finds no new listings."""
-    tg_count = sum(1 for r in merged_records if r.get("state") == "Telangana")
-    ap_count = sum(1 for r in merged_records if r.get("state") == "Andhra Pradesh")
+    """Build a concise status message when a check finds no new Commercial listings."""
+    comm = [r for r in merged_records if normalize_category(r.get("category")) == "Commercial"]
+    res_count = sum(1 for r in merged_records if normalize_category(r.get("category")) == "Residential")
+    land_count = sum(1 for r in merged_records if normalize_category(r.get("category")) == "Land")
+    tg_count = sum(1 for r in comm if r.get("state") == "Telangana")
+    ap_count = sum(1 for r in comm if r.get("state") == "Andhra Pradesh")
     stamp = html.escape(format_run_stamp(now))
     lines = [
         "ℹ️ <b>No new commercial bank auctions</b> found on FindAuction in this check.",
         f"🕒 {stamp}",
-        f"Currently tracking <b>{len(merged_records)}</b> upcoming listings "
-        f"(Telangana: <b>{tg_count}</b>, Andhra Pradesh: <b>{ap_count}</b>).",
+        f"Tracking <b>{len(comm)}</b> Commercial (TG: <b>{tg_count}</b>, AP: <b>{ap_count}</b>)"
+        f" · <b>{res_count}</b> Residential · <b>{land_count}</b> Land.",
     ]
+    if extra_summary.strip():
+        lines.append("")
+        lines.append(extra_summary.strip())
     if dashboard_url.strip():
         safe_url = html.escape(dashboard_url.strip(), quote=True)
         lines.append(f'🔗 <a href="{safe_url}">Open Auction Dashboard</a>')
@@ -230,7 +284,7 @@ def notify_if_configured(
 ) -> int:
     """Send Telegram alerts for newly discovered FindAuction listings if configured.
 
-    Returns the number of messages sent.
+    Commercial listings are sent in full detail; Residential & Land are summarized in 1 line each.
     """
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -246,35 +300,66 @@ def notify_if_configured(
     except ValueError:
         max_items = 50
 
-    existing_ids = {
-        r["id"]
-        for r in existing_records
-        if r.get("source") == "findauction" and r.get("id")
-    }
+    existing_ids_by_cat: dict[str, set[str]] = defaultdict(set)
+    for r in existing_records:
+        if r.get("source") == "findauction" and r.get("id"):
+            cat = normalize_category(r.get("category"))
+            existing_ids_by_cat[cat].add(r["id"])
+
+    all_existing_ids = set().union(*existing_ids_by_cat.values()) if existing_ids_by_cat else set()
     findauction_merged = [r for r in merged_records if r.get("source") == "findauction"]
 
-    if not existing_ids and not notify_initial:
+    if not all_existing_ids and not notify_initial:
         if not findauction_merged:
             return 0
         msg = build_initial_summary_message(findauction_merged, dashboard_url=dashboard_url)
         return 1 if _send_telegram_message(bot_token, chat_id, msg) else 0
 
-    new_records = [r for r in findauction_merged if r.get("id") not in existing_ids]
-    if not new_records:
-        if notify_empty:
-            msg = build_no_new_message(findauction_merged, dashboard_url=dashboard_url)
+    new_commercial = [
+        r
+        for r in findauction_merged
+        if normalize_category(r.get("category")) == "Commercial"
+        and r.get("id") not in all_existing_ids
+    ]
+    new_residential = [
+        r
+        for r in findauction_merged
+        if normalize_category(r.get("category")) == "Residential"
+        and (bool(existing_ids_by_cat.get("Residential")) or notify_initial)
+        and r.get("id") not in all_existing_ids
+    ]
+    new_land = [
+        r
+        for r in findauction_merged
+        if normalize_category(r.get("category")) == "Land"
+        and (bool(existing_ids_by_cat.get("Land")) or notify_initial)
+        and r.get("id") not in all_existing_ids
+    ]
+
+    extra_summary = _build_other_categories_summary(
+        new_residential, new_land, dashboard_url=dashboard_url
+    )
+
+    if not new_commercial:
+        if notify_empty or new_residential or new_land:
+            msg = build_no_new_message(
+                findauction_merged,
+                dashboard_url=dashboard_url,
+                extra_summary=extra_summary,
+            )
             ok = _send_telegram_message(bot_token, chat_id, msg)
             if ok:
-                logger.info("Sent no-new-listings update to Telegram.")
+                logger.info("Sent no-new-commercial update to Telegram.")
                 return 1
             return 0
         logger.info("No new FindAuction commercial listings to notify.")
         return 0
 
     messages = build_alert_messages(
-        new_records,
+        new_commercial,
         max_items=max_items,
         dashboard_url=dashboard_url,
+        extra_summary=extra_summary,
     )
     sent = 0
     for idx, msg in enumerate(messages):
@@ -284,10 +369,12 @@ def notify_if_configured(
             sent += 1
 
     logger.info(
-        "Sent %s/%s Telegram message(s) for %s new commercial listing(s).",
+        "Sent %s/%s Telegram message(s) for %s new commercial (+%s residential, +%s land).",
         sent,
         len(messages),
-        len(new_records),
+        len(new_commercial),
+        len(new_residential),
+        len(new_land),
     )
     return sent
 
@@ -311,7 +398,7 @@ def main() -> int:
     ok = _send_telegram_message(
         bot_token,
         chat_id,
-        "✅ <b>FindAuction Telegram Alert Test</b>\nThis group is connected for TG &amp; AP commercial auction alerts.",
+        "✅ <b>FindAuction Telegram Alert Test</b>\nThis group is connected for TG &amp; AP auction alerts.",
     )
     if ok:
         logger.info("Test message sent successfully.")

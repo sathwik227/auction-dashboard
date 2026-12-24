@@ -37,6 +37,7 @@ export function FilterBar({
 
   // Count how many active filter constraints exist
   const activeFilterCount = [
+    Boolean(filters.category),
     Boolean(filters.state),
     Boolean(filters.district),
     Boolean(filters.propertyType),
@@ -48,6 +49,7 @@ export function FilterBar({
   const handleReset = () => {
     onChange({
       query: "",
+      category: "",
       state: "",
       district: "",
       propertyType: "",
@@ -294,6 +296,14 @@ export function FilterBar({
         {activeFilterCount > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
             <span className="text-xs font-semibold text-slate-500">Active Filters:</span>
+            {filters.category && (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
+                Category: {filters.category}
+                <button type="button" onClick={() => set({ category: "", propertyType: "" })} className="hover:text-indigo-900">
+                  ×
+                </button>
+              </span>
+            )}
             {filters.state && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
                 State: {filters.state}

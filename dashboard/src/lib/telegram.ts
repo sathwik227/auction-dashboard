@@ -1,10 +1,31 @@
 import { formatInrShort } from "./auctions";
-import type { AuctionRecord } from "./types";
+import type { AuctionRecord, PropertyCategory } from "./types";
 
-export type BotCommand = "all" | "tg" | "ap" | "refresh" | "help";
+export type BotCommandName =
+  | "all"
+  | "tg"
+  | "ap"
+  | "residential"
+  | "land"
+  | "refresh"
+  | "help";
+
+export interface ParsedCommand {
+  command: BotCommandName;
+  arg: string;
+}
+
+export type InlineKeyboardButton =
+  | { text: string; callback_data: string }
+  | { text: string; url: string };
+
+export interface InlineKeyboardMarkup {
+  inline_keyboard: InlineKeyboardButton[][];
+}
 
 const MAX_MESSAGE_CHARS = 3800;
 const STATE_ORDER = ["Telangana", "Andhra Pradesh"];
+const DEFAULT_DASHBOARD_URL = "https://bank-auction-list.vercel.app";
 
 export function escapeHtml(text: string): string {
   return text
@@ -42,16 +63,32 @@ export function formatIstRunStamp(date: Date = new Date()): string {
   return `${get("day")} ${get("month")} ${get("year")} · ${period} (${get("hour")}:${get("minute")} ${dayPeriod} IST)`;
 }
 
-export function parseCommand(text: string | undefined): BotCommand | null {
+export function parseCommand(text: string | undefined): ParsedCommand | null {
   if (!text) return null;
   const trimmed = text.trim();
-  const match = trimmed.match(/^\/([a-zA-Z0-9_]+)(?:@[a-zA-Z0-9_]+)?(?:\s|$)/);
+  const match = trimmed.match(
+    /^\/([a-zA-Z0-9_]+)(?:@[a-zA-Z0-9_]+)?(?:\s+([\s\S]+))?$/,
+  );
   if (!match) return null;
 
   const cmd = match[1].toLowerCase();
-  if (cmd === "start" || cmd === "help") return "help";
-  if (cmd === "tg" || cmd === "ap" || cmd === "all" || cmd === "refresh") {
-    return cmd;
+  const arg = (match[2] ?? "").trim();
+
+  if (cmd === "start" || cmd === "help" || cmd === "menu") {
+    return { command: "help", arg };
+  }
+  if (cmd === "commercial") {
+    return { command: "all", arg };
+  }
+  if (
+    cmd === "tg" ||
+    cmd === "ap" ||
+    cmd === "all" ||
+    cmd === "residential" ||
+    cmd === "land" ||
+    cmd === "refresh"
+  ) {
+    return { command: cmd, arg };
   }
   return null;
 }
@@ -71,8 +108,58 @@ export function isAllowedChat(
   return allowed.includes(target);
 }
 
+export function filterByQueryArg(
+  records: AuctionRecord[],
+  arg: string,
+): { records: AuctionRecord[]; label: string; stateParam?: string } {
+  const clean = arg.trim();
+  if (!clean) {
+    return { records, label: "TG & AP" };
+  }
+
+  const low = clean.toLowerCase();
+  if (low === "tg" || low === "ts" || low === "telangana") {
+    return {
+      records: records.filter((r) => r.state === "Telangana"),
+      label: "Telangana",
+      stateParam: "Telangana",
+    };
+  }
+  if (low === "ap" || low === "andhra" || low === "andhra pradesh") {
+    return {
+      records: records.filter((r) => r.state === "Andhra Pradesh"),
+      label: "Andhra Pradesh",
+      stateParam: "Andhra Pradesh",
+    };
+  }
+
+  const filtered = records.filter((r) =>
+    [r.city, r.district, r.state, r.title ?? "", r.bankName]
+      .join(" ")
+      .toLowerCase()
+      .includes(low),
+  );
+  return { records: filtered, label: clean };
+}
+
+export function buildDashboardCategoryUrl(
+  dashboardUrl: string | undefined,
+  category?: PropertyCategory,
+  state?: string,
+): string {
+  const base = (dashboardUrl?.trim() || DEFAULT_DASHBOARD_URL).replace(
+    /\/+$/,
+    "",
+  );
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (state) params.set("state", state);
+  const qs = params.toString();
+  return qs ? `${base}/?${qs}` : base;
+}
+
 function formatItem(rec: AuctionRecord): string {
-  const titleRaw = rec.title || rec.propertyType || "Commercial Property";
+  const titleRaw = rec.title || rec.propertyType || "Property";
   const titleEsc = escapeHtml(titleRaw);
   const headline = rec.detailUrl
     ? `<a href="${escapeHtml(rec.detailUrl)}"><b>${titleEsc}</b></a>`
@@ -109,6 +196,18 @@ function formatItem(rec: AuctionRecord): string {
   return lines.join("\n");
 }
 
+function sortRecords(records: AuctionRecord[]): AuctionRecord[] {
+  return [...records].sort((a, b) => {
+    const dateCmp = (a.auctionDate || "9999-99-99").localeCompare(
+      b.auctionDate || "9999-99-99",
+    );
+    if (dateCmp !== 0) return dateCmp;
+    const priceCmp = (b.reservePrice ?? 0) - (a.reservePrice ?? 0);
+    if (priceCmp !== 0) return priceCmp;
+    return a.id.localeCompare(b.id);
+  });
+}
+
 function groupAndSort(
   records: AuctionRecord[],
 ): Array<{ state: string; items: AuctionRecord[] }> {
@@ -127,47 +226,64 @@ function groupAndSort(
       .sort((a, b) => a.localeCompare(b)),
   ];
 
-  return orderedStates.map((state) => {
-    const items = [...(byState.get(state) ?? [])].sort((a, b) => {
-      const dateCmp = (a.auctionDate || "9999-99-99").localeCompare(
-        b.auctionDate || "9999-99-99",
-      );
-      if (dateCmp !== 0) return dateCmp;
-      const priceCmp = (b.reservePrice ?? 0) - (a.reservePrice ?? 0);
-      if (priceCmp !== 0) return priceCmp;
-      return a.id.localeCompare(b.id);
-    });
-    return { state, items };
-  });
+  return orderedStates.map((state) => ({
+    state,
+    items: sortRecords(byState.get(state) ?? []),
+  }));
 }
 
 export function buildListingMessages(
   records: AuctionRecord[],
-  options: { heading: string; dashboardUrl?: string; now?: Date },
+  options: {
+    heading: string;
+    dashboardUrl?: string;
+    dashboardLink?: string;
+    maxItems?: number;
+    now?: Date;
+  },
 ): string[] {
   const stamp = escapeHtml(formatIstRunStamp(options.now));
   const header = `${options.heading}\n🕒 ${stamp}`;
 
   if (records.length === 0) {
-    return [`${header}\n\nNo upcoming commercial auctions found.`];
+    return [`${header}\n\nNo upcoming auctions found.`];
   }
 
+  const total = records.length;
+  const sorted = sortRecords(records);
+  const capped =
+    options.maxItems && options.maxItems > 0
+      ? sorted.slice(0, options.maxItems)
+      : sorted;
+  const truncated = capped.length < total;
+
   const blocks: string[] = [
-    `${header}\nTotal: <b>${records.length}</b> upcoming listing${records.length === 1 ? "" : "s"}`,
+    `${header}\nTotal: <b>${total}</b> upcoming listing${total === 1 ? "" : "s"}` +
+      (truncated ? ` (showing top ${capped.length})` : ""),
   ];
 
-  for (const { state, items } of groupAndSort(records)) {
+  for (const { state, items } of groupAndSort(capped)) {
     blocks.push(`\n📍 <b>${escapeHtml(state)} (${items.length})</b>`);
     for (const rec of items) {
       blocks.push(formatItem(rec));
     }
   }
 
-  const dashboardUrl = options.dashboardUrl?.trim();
-  if (dashboardUrl) {
-    blocks.push(
-      `\n🔗 <a href="${escapeHtml(dashboardUrl)}">Open Auction Dashboard</a>`,
+  const link = options.dashboardLink?.trim() || options.dashboardUrl?.trim();
+  const footerParts: string[] = [];
+  if (truncated) {
+    footerParts.push(
+      `<i>Showing ${capped.length} of ${total} upcoming listings.</i>`,
     );
+  }
+  if (link) {
+    const label = truncated
+      ? `View all ${total} on Dashboard`
+      : "Open Auction Dashboard";
+    footerParts.push(`🔗 <a href="${escapeHtml(link)}">${label}</a>`);
+  }
+  if (footerParts.length > 0) {
+    blocks.push(`\n${footerParts.join("\n")}`);
   }
 
   const messages: string[] = [];
@@ -193,12 +309,44 @@ export function buildListingMessages(
 
 export function buildHelpMessage(): string {
   return [
-    "🤖 <b>FindAuction Commercial Bot Commands</b>",
+    "🤖 <b>FindAuction Bot Commands</b>",
     "",
-    "• /tg — All upcoming Telangana commercial auctions",
-    "• /ap — All upcoming Andhra Pradesh commercial auctions",
+    "<b>Commercial (full list):</b>",
+    "• /tg — Upcoming Telangana commercial auctions",
+    "• /ap — Upcoming Andhra Pradesh commercial auctions",
     "• /all — All upcoming TG &amp; AP commercial auctions",
+    "",
+    "<b>Residential &amp; Land (latest 15 + dashboard link):</b>",
+    "• /residential — e.g. <code>/residential tg</code> or <code>/residential hyderabad</code>",
+    "• /land — e.g. <code>/land ap</code> or <code>/land vijayawada</code>",
+    "",
     "• /refresh — Run live FindAuction scrape now",
-    "• /help — Show this command list",
+    "• /help — Show this menu",
+    "",
+    "Tap any button below 👇",
   ].join("\n");
+}
+
+export function buildHelpKeyboard(dashboardUrl?: string): InlineKeyboardMarkup {
+  const dash = dashboardUrl?.trim() || DEFAULT_DASHBOARD_URL;
+  return {
+    inline_keyboard: [
+      [
+        { text: "🏢 Commercial TG", callback_data: "cmd:tg" },
+        { text: "🏢 Commercial AP", callback_data: "cmd:ap" },
+      ],
+      [
+        { text: "🏠 Residential TG", callback_data: "cmd:residential:tg" },
+        { text: "🏠 Residential AP", callback_data: "cmd:residential:ap" },
+      ],
+      [
+        { text: "🌾 Land TG", callback_data: "cmd:land:tg" },
+        { text: "🌾 Land AP", callback_data: "cmd:land:ap" },
+      ],
+      [
+        { text: "🔄 Refresh Now", callback_data: "cmd:refresh" },
+        { text: "🌐 Open Dashboard", url: dash },
+      ],
+    ],
+  };
 }

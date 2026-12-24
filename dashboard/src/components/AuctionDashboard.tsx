@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { filterAuctions, uniqueSorted } from "@/lib/auctions";
-import type { AuctionRecord } from "@/lib/types";
+import { filterAuctions, getRecordCategory, uniqueSorted } from "@/lib/auctions";
+import type { AuctionFilters, AuctionRecord, PropertyCategory } from "@/lib/types";
 import { emptyFilters } from "@/lib/types";
 
 import { FilterBar } from "./FilterBar";
@@ -13,18 +13,53 @@ type AuctionDashboardProps = {
   initialRecords: AuctionRecord[];
 };
 
+function parseCategoryParam(raw: string | null): PropertyCategory | "" {
+  if (!raw) return "";
+  const low = raw.trim().toLowerCase();
+  if (low === "commercial") return "Commercial";
+  if (low === "residential") return "Residential";
+  if (low === "land") return "Land";
+  return "";
+}
+
+function parseStateParam(raw: string | null): string {
+  if (!raw) return "";
+  const low = raw.trim().toLowerCase();
+  if (low === "tg" || low === "ts" || low === "telangana") return "Telangana";
+  if (low === "ap" || low === "andhra" || low === "andhra pradesh") {
+    return "Andhra Pradesh";
+  }
+  return "";
+}
+
 export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
-  const [filters, setFilters] = useState(emptyFilters);
+  const [filters, setFilters] = useState<AuctionFilters>(emptyFilters);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = parseCategoryParam(params.get("category"));
+    const st = parseStateParam(params.get("state"));
+    if (!cat && !st) return;
+    queueMicrotask(() => {
+      setFilters((prev) => ({
+        ...prev,
+        category: cat || prev.category,
+        state: st || prev.state,
+      }));
+    });
+  }, []);
 
   const states = useMemo(
     () => uniqueSorted(initialRecords.map((r) => r.state)),
     [initialRecords],
   );
 
-  const propertyTypes = useMemo(
-    () => uniqueSorted(initialRecords.map((r) => r.propertyType)),
-    [initialRecords],
-  );
+  const propertyTypes = useMemo(() => {
+    const pool = filters.category
+      ? initialRecords.filter((r) => getRecordCategory(r) === filters.category)
+      : initialRecords;
+    return uniqueSorted(pool.map((r) => r.propertyType));
+  }, [initialRecords, filters.category]);
 
   const districts = useMemo(() => {
     const pool = filters.state
@@ -38,6 +73,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
     const maxPrice = filters.maxPrice ? Number(filters.maxPrice) : null;
     return filterAuctions(initialRecords, {
       query: filters.query,
+      category: filters.category,
       state: filters.state,
       district: filters.district,
       propertyType: filters.propertyType,
@@ -47,25 +83,39 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
     });
   }, [initialRecords, filters]);
 
-  // Compute stat highlights
   const stats = useMemo(() => {
+    const commercialCount = initialRecords.filter(
+      (r) => getRecordCategory(r) === "Commercial",
+    ).length;
+    const residentialCount = initialRecords.filter(
+      (r) => getRecordCategory(r) === "Residential",
+    ).length;
+    const landCount = initialRecords.filter(
+      (r) => getRecordCategory(r) === "Land",
+    ).length;
     const telanganaCount = initialRecords.filter(
       (r) => r.state === "Telangana",
     ).length;
     const andhraCount = initialRecords.filter(
       (r) => r.state === "Andhra Pradesh",
     ).length;
-    const districtCount = uniqueSorted(
-      initialRecords.map((r) => r.district),
-    ).length;
 
     return {
       total: initialRecords.length,
+      commercialCount,
+      residentialCount,
+      landCount,
       telanganaCount,
       andhraCount,
-      districtCount,
     };
   }, [initialRecords]);
+
+  const categoryTabs: Array<{ value: string; label: string; count: number }> = [
+    { value: "", label: "All Properties", count: stats.total },
+    { value: "Commercial", label: "Commercial", count: stats.commercialCount },
+    { value: "Residential", label: "Residential", count: stats.residentialCount },
+    { value: "Land", label: "Land & Plot", count: stats.landCount },
+  ];
 
   const handleClearFilters = () => {
     setFilters(emptyFilters);
@@ -82,37 +132,73 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
               Live Auctions
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              AP & Telangana
+              AP &amp; Telangana
             </span>
           </div>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            Commercial Bank Auctions
+            Bank Property Auctions
           </h1>
           <p className="mt-1 text-sm text-slate-600 sm:text-base">
-            Live and upcoming commercial reserve-price auctions from FindAuction.
+            Upcoming Commercial, Residential &amp; Land auctions in AP &amp; Telangana from FindAuction.
           </p>
         </div>
 
         {/* Quick Stat Pill Cards */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <p className="text-xs font-medium text-slate-500">Total Commercial</p>
+            <p className="text-xs font-medium text-slate-500">Total Listings</p>
             <p className="text-lg font-bold text-slate-900">{stats.total}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+            <p className="text-xs font-medium text-slate-500">Commercial</p>
+            <p className="text-lg font-bold text-sky-600">{stats.commercialCount}</p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <p className="text-xs font-medium text-slate-500">Telangana</p>
-            <p className="text-lg font-bold text-sky-600">{stats.telanganaCount}</p>
+            <p className="text-lg font-bold text-indigo-600">{stats.telanganaCount}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <p className="text-xs font-medium text-slate-500">Andhra Pradesh</p>
-            <p className="text-lg font-bold text-indigo-600">{stats.andhraCount}</p>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <p className="text-xs font-medium text-slate-500">Districts</p>
-            <p className="text-lg font-bold text-slate-800">{stats.districtCount}</p>
+            <p className="text-lg font-bold text-slate-800">{stats.andhraCount}</p>
           </div>
         </div>
       </header>
+
+      {/* Category Tabs */}
+      <nav aria-label="Property Categories" className="flex flex-wrap gap-2">
+        {categoryTabs.map((tab) => {
+          const active = filters.category === tab.value;
+          return (
+            <button
+              key={tab.label}
+              type="button"
+              onClick={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  category: tab.value,
+                  propertyType: "",
+                }))
+              }
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                active
+                  ? "bg-slate-900 text-white shadow-xs"
+                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                  active
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-600"
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Filter Toolbar */}
       <FilterBar
@@ -137,7 +223,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
             No auction properties found
           </h3>
           <p className="mt-1 text-sm text-slate-500">
-            No properties match your current filter selection. Try adjusting your search query, state, or reserve price range.
+            No properties match your current filter selection. Try adjusting your search query, category, state, or reserve price range.
           </p>
           <div className="mt-5">
             <button

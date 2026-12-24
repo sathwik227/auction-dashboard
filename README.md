@@ -1,6 +1,6 @@
 # Bank Auction Dashboard (TG & AP Commercial)
 
-Monorepo for scraping **commercial** bank property auctions in **Telangana** and **Andhra Pradesh** from [FindAuction](https://findauction.in) (no login required), sending **Telegram group alerts** for newly listed properties, and browsing all upcoming listings in a Next.js dashboard.
+Monorepo for scraping **Commercial, Residential, and Land & Plot** bank property auctions in **Telangana** and **Andhra Pradesh** from [FindAuction](https://findauction.in) (no login required, cars/vehicles excluded), sending **Commercial-first Telegram group alerts** (with a 1-line summary for Residential & Land), and browsing all categories in a Next.js dashboard.
 
 ## Project layout
 
@@ -79,27 +79,29 @@ Open http://localhost:3000
    `https://raw.githubusercontent.com/<owner>/<repo>/main/data/auctions.json`  
    so the site refreshes data without redeploying (ISR revalidate).
 
-## Telegram Group Commands (`/tg`, `/ap`, `/all`, `/refresh`)
+## Telegram Group Commands (`/tg`, `/ap`, `/all`, `/residential`, `/land`, `/refresh`)
 
 The Next.js app includes a serverless webhook route at `dashboard/src/app/api/telegram/route.ts` (free on Vercel's Hobby plan) so you can fetch listings on demand inside your Telegram group:
 
 1. **Add Environment Variables in Vercel** (Project → **Settings → Environment Variables**):
    - `TELEGRAM_BOT_TOKEN` = your bot token
    - `TELEGRAM_CHAT_ID` = your group chat ID (e.g. `-1001234567890`)
-   - `TELEGRAM_WEBHOOK_SECRET` = any random secret string (e.g. `my_random_secret_123`)
+   - `TELEGRAM_WEBHOOK_SECRET` *(optional)* = any random secret string
    - `GITHUB_TOKEN` *(optional, for `/refresh`)* = GitHub fine-grained PAT with **Actions: Read & Write** on this repo
-   - `DASHBOARD_URL` *(optional)* = your Vercel URL
+   - `DASHBOARD_URL` *(optional)* = defaults to `https://bank-auction-list.vercel.app`
 2. **Register the webhook with Telegram** (run once after deploying to Vercel):
    ```bash
    curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://bank-auction-list.vercel.app/api/telegram&secret_token=<YOUR-SECRET>"
    ```
 3. **Register commands in `@BotFather`** (`/setcommands` → select your bot → paste):
    ```text
-   tg - All upcoming Telangana commercial auctions
-   ap - All upcoming Andhra Pradesh commercial auctions
-   all - All upcoming TG & AP commercial auctions
+   tg - Telangana commercial auctions
+   ap - Andhra Pradesh commercial auctions
+   all - All TG & AP commercial auctions
+   residential - Latest residential auctions (e.g. /residential tg)
+   land - Latest land & plot auctions (e.g. /land ap)
    refresh - Run live FindAuction scrape now
-   help - Show command list
+   help - Show interactive command menu
    ```
 
 ## Legal

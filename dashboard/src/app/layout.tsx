@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Commercial Bank Auctions | AP & Telangana (FindAuction)",
+  title: "Bank Property Auctions | AP & Telangana (FindAuction)",
   description:
-    "Search and filter commercial bank property auctions in Andhra Pradesh and Telangana from FindAuction.",
+    "Search and filter Commercial, Residential, and Land bank property auctions in Andhra Pradesh and Telangana from FindAuction.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
