@@ -11,18 +11,37 @@ export async function loadAuctions(): Promise<AuctionRecord[]> {
   const remoteUrl = process.env.NEXT_PUBLIC_AUCTIONS_JSON_URL;
 
   if (remoteUrl) {
-    const res = await fetch(remoteUrl, {
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
-    if (!res.ok) {
-      throw new Error(`Failed to fetch auctions JSON (${res.status})`);
+    try {
+      const res = await fetch(remoteUrl, {
+        next: { revalidate: REVALIDATE_SECONDS },
+      });
+      if (res.ok) {
+        const data = (await res.json()) as unknown;
+        if (Array.isArray(data)) {
+          return filterVisibleAuctions(data as AuctionRecord[]);
+        }
+      } else {
+        console.warn(
+          `Remote auctions fetch returned ${res.status}; falling back to local data/auctions.json`,
+        );
+      }
+    } catch (err) {
+      console.warn(
+        "Remote auctions fetch failed; falling back to local data/auctions.json:",
+        err,
+      );
     }
-    const data = (await res.json()) as AuctionRecord[];
-    return filterVisibleAuctions(Array.isArray(data) ? data : []);
   }
 
-  const filePath = path.join(process.cwd(), "..", "data", "auctions.json");
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const data = JSON.parse(raw) as AuctionRecord[];
-  return filterVisibleAuctions(Array.isArray(data) ? data : []);
+  try {
+    const filePath = path.join(process.cwd(), "..", "data", "auctions.json");
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const data = JSON.parse(raw) as unknown;
+    return filterVisibleAuctions(
+      Array.isArray(data) ? (data as AuctionRecord[]) : [],
+    );
+  } catch (err) {
+    console.error("Failed to read local auctions JSON:", err);
+    return [];
+  }
 }
