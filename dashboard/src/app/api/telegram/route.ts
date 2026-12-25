@@ -3,6 +3,7 @@ import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 
 import { filterVisibleAuctions, getRecordCategory } from "@/lib/auctions";
+import { triggerGitHubRefresh } from "@/lib/github";
 import {
   buildDashboardCategoryUrl,
   buildHelpKeyboard,
@@ -22,7 +23,6 @@ export const maxDuration = 30;
 
 const DEFAULT_AUCTIONS_URL =
   "https://raw.githubusercontent.com/sathwik227/auction-dashboard/main/data/auctions.json";
-const DEFAULT_GITHUB_REPO = "sathwik227/auction-dashboard";
 const DEFAULT_DASHBOARD_URL = "https://bank-auction-list.vercel.app";
 const OTHER_CAT_MAX_ITEMS = 15;
 
@@ -138,56 +138,6 @@ async function loadFreshAuctions(): Promise<AuctionRecord[]> {
   } catch (err) {
     console.error("Local auctions fallback failed:", err);
     return [];
-  }
-}
-
-async function triggerGitHubRefresh(): Promise<{ ok: boolean; message: string }> {
-  const githubToken = process.env.GITHUB_TOKEN?.trim();
-  if (!githubToken) {
-    return {
-      ok: false,
-      message:
-        "⚠️ Live /refresh is not enabled yet. Add GITHUB_TOKEN (fine-grained PAT with Actions: Read & Write) in Vercel Environment Variables.",
-    };
-  }
-
-  const repo = process.env.GITHUB_REPO?.trim() || DEFAULT_GITHUB_REPO;
-  try {
-    const res = await fetch(
-      `https://api.github.com/repos/${repo}/actions/workflows/scraper.yml/dispatches`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${githubToken}`,
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ref: "main",
-          inputs: { full_scrape: "false" },
-        }),
-      },
-    );
-    if (res.status === 204 || res.ok) {
-      return {
-        ok: true,
-        message:
-          "🔄 Live FindAuction scrape started! New listings (or a no-new-listings update) will be posted here in ~30–60 seconds.",
-      };
-    }
-    const errText = await res.text();
-    console.error(`GitHub dispatch failed (${res.status}): ${errText}`);
-    return {
-      ok: false,
-      message: `⚠️ Could not trigger GitHub Actions (${res.status}). Check GITHUB_TOKEN permissions.`,
-    };
-  } catch (err) {
-    console.error("GitHub dispatch error:", err);
-    return {
-      ok: false,
-      message: "⚠️ Network error while triggering GitHub Actions.",
-    };
   }
 }
 

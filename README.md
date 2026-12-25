@@ -51,10 +51,21 @@ python scraper/scraper.py --no-notify
 
 Output: `data/auctions.json` (only keeps `findauction` commercial records with `auctionDate` on or after today IST).
 
+## Exact 10:00 AM & 7:00 PM IST Scheduling (Free via cron-job.org)
+
+GitHub Actions `schedule` crons can be delayed by hours on free tiers. To trigger the scraper **on the dot** at **10:00 AM and 7:00 PM IST**:
+
+1. In Vercel → **Settings → Environment Variables**, add:
+   - `GITHUB_TOKEN` = GitHub fine-grained PAT with **Actions: Read & Write** on this repo
+   - `CRON_SECRET` = any random secret string
+2. On [cron-job.org](https://cron-job.org) (free), create 2 cron jobs pointing to:
+   - `https://bank-auction-list.vercel.app/api/cron?secret=<YOUR_CRON_SECRET>`
+   - Timezone: **Asia/Kolkata**, Schedule: **10:00** and **19:00** daily.
+
 ## GitHub Actions
 
 - Workflow: `.github/workflows/scraper.yml`
-- Schedule: `30 1,13 * * *` UTC = **7:00 AM & 7:00 PM IST** with **`SCRAPER_MAX_PAGES=5`**
+- Fallback schedule: `30 4,13 * * *` UTC = **10:00 AM & 7:00 PM IST** with **`SCRAPER_MAX_PAGES=5`**
 - **Full backfill:** Actions → *Daily auction scraper* → *Run workflow* → enable **Full backfill**
 - Requires `contents: write` so the bot can push JSON updates
 
