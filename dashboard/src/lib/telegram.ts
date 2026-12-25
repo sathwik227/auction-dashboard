@@ -166,6 +166,7 @@ function formatItem(rec: AuctionRecord): string {
     : `<b>${titleEsc}</b>`;
 
   const bank = escapeHtml(rec.bankName || "Unknown");
+  const sourceLabel = rec.source === "baanknet" ? "BAANKNET" : "FindAuction";
   const price = escapeHtml(formatInrShort(rec.reservePrice));
 
   const seenLoc = new Set<string>();
@@ -180,17 +181,34 @@ function formatItem(rec: AuctionRecord): string {
   const location = escapeHtml(locParts.join(", ") || "N/A");
   const auctionDate = escapeHtml(rec.auctionDate || "Check Listing");
 
+  let dateLine = `  📍 ${location} | 📅 Auction: ${auctionDate}`;
+  if (rec.emdDeadline) {
+    dateLine += ` | ⏳ EMD by: ${escapeHtml(rec.emdDeadline)}`;
+  }
+
   const lines = [
     `• ${headline}`,
-    `  Bank: ${bank} | Reserve: <b>${price}</b>`,
-    `  ${location} | Auction: ${auctionDate}`,
+    `  🏦 ${bank} <i>(${sourceLabel})</i> | 💰 Reserve: <b>${price}</b>`,
+    dateLine,
   ];
 
   const metaParts = [rec.possession, rec.area, rec.emd]
     .filter((v): v is string => Boolean(v && v.trim()))
     .map((v) => escapeHtml(v.trim()));
   if (metaParts.length > 0) {
-    lines.push(`  ${metaParts.join(" · ")}`);
+    lines.push(`  🏷️ ${metaParts.join(" · ")}`);
+  }
+
+  const officerName = rec.officerName?.trim() || "";
+  const officerPhone = rec.officerPhone?.trim() || "";
+  if (officerName && officerPhone) {
+    lines.push(
+      `  📞 Officer: <b>${escapeHtml(officerName)}</b> — ${escapeHtml(officerPhone)}`,
+    );
+  } else if (officerPhone) {
+    lines.push(`  📞 Officer: ${escapeHtml(officerPhone)}`);
+  } else if (officerName) {
+    lines.push(`  📞 Officer: ${escapeHtml(officerName)}`);
   }
 
   return lines.join("\n");

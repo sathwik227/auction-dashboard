@@ -18,6 +18,7 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     env:
+      BAANKNET_MAX_PAGES: ${{ github.event_name == 'workflow_dispatch' && inputs.full_scrape && '25' || '8' }}
       SCRAPER_MAX_PAGES: ${{ github.event_name == 'workflow_dispatch' && inputs.full_scrape && '50' || '5' }}
       SCRAPER_OTHER_MAX_PAGES: ${{ github.event_name == 'workflow_dispatch' && inputs.full_scrape && '12' || '4' }}
     steps:

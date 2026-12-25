@@ -139,7 +139,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
             Bank Property Auctions
           </h1>
           <p className="mt-1 text-sm text-slate-600 sm:text-base">
-            Upcoming Commercial, Residential &amp; Land auctions in AP &amp; Telangana from FindAuction.
+            Upcoming Commercial, Residential &amp; Land auctions in AP &amp; Telangana from BAANKNET &amp; FindAuction.
           </p>
         </div>
 

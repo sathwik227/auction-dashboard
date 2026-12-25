@@ -1,6 +1,6 @@
 # Bank Auction Dashboard (TG & AP Commercial)
 
-Monorepo for scraping **Commercial, Residential, and Land & Plot** bank property auctions in **Telangana** and **Andhra Pradesh** from [FindAuction](https://findauction.in) (no login required, cars/vehicles excluded), sending **Commercial-first Telegram group alerts** (with a 1-line summary for Residential & Land), and browsing all categories in a Next.js dashboard.
+Monorepo for scraping **Commercial, Residential, and Land & Plot** bank property auctions in **Telangana** and **Andhra Pradesh** from **BAANKNET** (all 12 Public Sector Banks — free inspection officer phone, EMD deadline & direct link) and **FindAuction** (private lenders, NBFCs, ARCs & PSB fallback), deduplicated automatically (cars/vehicles excluded). Sends **Commercial-first Telegram group alerts** (with a 1-line summary for Residential & Land) and serves all categories in a Next.js dashboard.
 
 ## Project layout
 

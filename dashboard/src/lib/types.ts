@@ -1,4 +1,4 @@
-export type AuctionSource = "findauction";
+export type AuctionSource = "baanknet" | "findauction";
 export type PropertyCategory = "Commercial" | "Residential" | "Land";
 
 export interface AuctionRecord {
@@ -19,6 +19,9 @@ export interface AuctionRecord {
   area?: string | null;
   emd?: string | null;
   possession?: string | null;
+  emdDeadline?: string | null;
+  officerName?: string | null;
+  officerPhone?: string | null;
   scrapedAt: string;
 }
 

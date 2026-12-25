@@ -26,6 +26,10 @@ const sourceStyles: Record<
   AuctionRecord["source"],
   { label: string; badgeClass: string }
 > = {
+  baanknet: {
+    label: "BAANKNET",
+    badgeClass: "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs",
+  },
   findauction: {
     label: "FindAuction",
     badgeClass: "bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-xs",
@@ -215,6 +219,67 @@ export function PropertyCard({ auction }: PropertyCardProps) {
               </strong>
             </span>
           </div>
+
+          {/* EMD Deadline */}
+          {auction.emdDeadline && (
+            <div className="flex items-center gap-2">
+              <svg
+                className="h-4 w-4 shrink-0 text-amber-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span>
+                <span className="text-slate-500">EMD Deadline: </span>
+                <strong className="font-semibold text-amber-800">
+                  {auction.emdDeadline}
+                </strong>
+              </span>
+            </div>
+          )}
+
+          {/* Inspection Officer */}
+          {(auction.officerName || auction.officerPhone) && (
+            <div className="flex items-center gap-2">
+              <svg
+                className="h-4 w-4 shrink-0 text-emerald-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                />
+              </svg>
+              <span className="truncate">
+                <span className="text-slate-500">Officer: </span>
+                {auction.officerName && (
+                  <strong className="font-semibold text-slate-900">
+                    {auction.officerName}
+                  </strong>
+                )}
+                {auction.officerName && auction.officerPhone && " · "}
+                {auction.officerPhone && (
+                  <a
+                    href={`tel:${auction.officerPhone}`}
+                    className="font-semibold text-indigo-600 hover:underline"
+                  >
+                    {auction.officerPhone}
+                  </a>
+                )}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import type { AuctionRecord, PropertyCategory } from "./types";
 
-const ALLOWED_SOURCES = new Set<string>(["findauction"]);
+const ALLOWED_SOURCES = new Set<string>(["baanknet", "findauction"]);
 
 export function getRecordCategory(item: AuctionRecord): PropertyCategory {
   if (item.category === "Residential" || item.category === "Land") {
@@ -95,6 +95,8 @@ export function filterAuctions(
       item.propertyType,
       item.possession ?? "",
       item.area ?? "",
+      item.officerName ?? "",
+      item.officerPhone ?? "",
       item.source,
     ]
       .join(" ")

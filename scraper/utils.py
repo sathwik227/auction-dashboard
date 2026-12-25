@@ -2,13 +2,26 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-ALLOWED_SOURCES = frozenset({"findauction"})
+ALLOWED_SOURCES = frozenset({"baanknet", "findauction"})
 VALID_CATEGORIES = ("Commercial", "Residential", "Land")
 IST = timezone(timedelta(hours=5, minutes=30))
+
+_PSB_ALIASES = {
+    "sbi": "statebankofindia",
+    "pnb": "punjabnationalbank",
+    "bob": "bankofbaroda",
+    "boi": "bankofindia",
+    "ubi": "unionbankofindia",
+    "cbi": "centralbankofindia",
+    "iob": "indianoverseasbank",
+    "psb": "punjabandsindbank",
+    "bom": "bankofmaharashtra",
+}
 
 AP_TS_STATES = {
     "andhra pradesh",
@@ -183,6 +196,45 @@ def normalize_category(category: str | None) -> str:
     return "Commercial"
 
 
+def normalize_bank_key(bank_name: str | None) -> str:
+    if not bank_name:
+        return ""
+    cleaned = re.sub(r"[^a-z0-9]", "", bank_name.lower())
+    cleaned = re.sub(r"(limited|ltd)$", "", cleaned)
+    return _PSB_ALIASES.get(cleaned, cleaned)
+
+
+def record_dedupe_key(rec: dict[str, Any]) -> tuple[str, str, str, int] | None:
+    bank_key = normalize_bank_key(rec.get("bankName"))
+    state_key = normalize_state(rec.get("state"))
+    auction_date = rec.get("auctionDate")
+    price = rec.get("reservePrice")
+    if not bank_key or not state_key or not auction_date:
+        return None
+    if not isinstance(price, (int, float)) or price <= 0:
+        return None
+    return (bank_key, state_key, str(auction_date), round(float(price) / 10000))
+
+
+def dedupe_against_baanknet(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    bn_counts: Counter[tuple[str, str, str, int]] = Counter()
+    for rec in records:
+        if rec.get("source") == "baanknet":
+            key = record_dedupe_key(rec)
+            if key is not None:
+                bn_counts[key] += 1
+
+    kept: list[dict[str, Any]] = []
+    for rec in records:
+        if rec.get("source") == "findauction":
+            key = record_dedupe_key(rec)
+            if key is not None and bn_counts[key] > 0:
+                bn_counts[key] -= 1
+                continue
+        kept.append(rec)
+    return sorted(kept, key=lambda x: (x.get("auctionDate") or "", x.get("id") or ""))
+
+
 def make_record(
     *,
     source: str,
@@ -201,6 +253,9 @@ def make_record(
     area: str | None = None,
     emd: str | None = None,
     possession: str | None = None,
+    emd_deadline: str | None = None,
+    officer_name: str | None = None,
+    officer_phone: str | None = None,
 ) -> dict[str, Any]:
     portal_id = auction_id
     record: dict[str, Any] = {
@@ -228,6 +283,12 @@ def make_record(
         record["emd"] = emd.strip()
     if possession and possession.strip():
         record["possession"] = possession.strip()
+    if emd_deadline and emd_deadline.strip():
+        record["emdDeadline"] = emd_deadline.strip()
+    if officer_name and officer_name.strip():
+        record["officerName"] = officer_name.strip()
+    if officer_phone and officer_phone.strip():
+        record["officerPhone"] = officer_phone.strip()
     return record
 
 

@@ -20,7 +20,13 @@ import requests
 SCRAPER_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRAPER_DIR))
 
-from utils import IST, format_inr_short, normalize_category  # noqa: E402
+from utils import (  # noqa: E402
+    ALLOWED_SOURCES,
+    IST,
+    format_inr_short,
+    normalize_category,
+    record_dedupe_key,
+)
 
 logger = logging.getLogger("notifier")
 
@@ -62,15 +68,21 @@ def _format_item(rec: dict[str, Any]) -> str:
         headline = f"<b>{title_esc}</b>"
 
     bank = html.escape(str(rec.get("bankName") or "Unknown"))
+    source_label = "BAANKNET" if rec.get("source") == "baanknet" else "FindAuction"
     price = html.escape(format_inr_short(rec.get("reservePrice")))
     loc_parts = [p for p in (rec.get("city"), rec.get("district"), rec.get("state")) if p]
     location = html.escape(", ".join(dict.fromkeys(str(p) for p in loc_parts)) or "N/A")
     auction_date = html.escape(str(rec.get("auctionDate") or "Check Listing"))
 
+    date_line = f"  📍 {location} | 📅 Auction: {auction_date}"
+    emd_deadline = rec.get("emdDeadline")
+    if emd_deadline:
+        date_line += f" | ⏳ EMD by: {html.escape(str(emd_deadline))}"
+
     lines = [
         f"• {headline}",
-        f"  Bank: {bank} | Reserve: <b>{price}</b>",
-        f"  {location} | Auction: {auction_date}",
+        f"  🏦 {bank} <i>({source_label})</i> | 💰 Reserve: <b>{price}</b>",
+        date_line,
     ]
 
     meta_parts = [
@@ -79,7 +91,18 @@ def _format_item(rec: dict[str, Any]) -> str:
         if val
     ]
     if meta_parts:
-        lines.append(f"  {' · '.join(meta_parts)}")
+        lines.append(f"  🏷️ {' · '.join(meta_parts)}")
+
+    officer_name = str(rec.get("officerName") or "").strip()
+    officer_phone = str(rec.get("officerPhone") or "").strip()
+    if officer_name and officer_phone:
+        lines.append(
+            f"  📞 Officer: <b>{html.escape(officer_name)}</b> — {html.escape(officer_phone)}"
+        )
+    elif officer_phone:
+        lines.append(f"  📞 Officer: {html.escape(officer_phone)}")
+    elif officer_name:
+        lines.append(f"  📞 Officer: {html.escape(officer_name)}")
 
     return "\n".join(lines)
 
@@ -301,39 +324,58 @@ def notify_if_configured(
         max_items = 50
 
     existing_ids_by_cat: dict[str, set[str]] = defaultdict(set)
+    existing_ids_by_source: dict[str, set[str]] = defaultdict(set)
+    existing_dedupe_keys = set()
     for r in existing_records:
-        if r.get("source") == "findauction" and r.get("id"):
+        src = r.get("source")
+        rid = r.get("id")
+        if src in ALLOWED_SOURCES and rid:
             cat = normalize_category(r.get("category"))
-            existing_ids_by_cat[cat].add(r["id"])
+            existing_ids_by_cat[cat].add(rid)
+            existing_ids_by_source[src].add(rid)
+            dk = record_dedupe_key(r)
+            if dk is not None:
+                existing_dedupe_keys.add(dk)
 
     all_existing_ids = set().union(*existing_ids_by_cat.values()) if existing_ids_by_cat else set()
-    findauction_merged = [r for r in merged_records if r.get("source") == "findauction"]
+    active_merged = [r for r in merged_records if r.get("source") in ALLOWED_SOURCES]
 
     if not all_existing_ids and not notify_initial:
-        if not findauction_merged:
+        if not active_merged:
             return 0
-        msg = build_initial_summary_message(findauction_merged, dashboard_url=dashboard_url)
+        msg = build_initial_summary_message(active_merged, dashboard_url=dashboard_url)
         return 1 if _send_telegram_message(bot_token, chat_id, msg) else 0
+
+    def _is_truly_new(r: dict[str, Any]) -> bool:
+        rid = r.get("id")
+        src = r.get("source")
+        if not rid or rid in all_existing_ids:
+            return False
+        if not notify_initial and src == "baanknet" and not existing_ids_by_source.get("baanknet"):
+            return False
+        dk = record_dedupe_key(r)
+        if dk is not None and dk in existing_dedupe_keys:
+            return False
+        return True
 
     new_commercial = [
         r
-        for r in findauction_merged
-        if normalize_category(r.get("category")) == "Commercial"
-        and r.get("id") not in all_existing_ids
+        for r in active_merged
+        if normalize_category(r.get("category")) == "Commercial" and _is_truly_new(r)
     ]
     new_residential = [
         r
-        for r in findauction_merged
+        for r in active_merged
         if normalize_category(r.get("category")) == "Residential"
         and (bool(existing_ids_by_cat.get("Residential")) or notify_initial)
-        and r.get("id") not in all_existing_ids
+        and _is_truly_new(r)
     ]
     new_land = [
         r
-        for r in findauction_merged
+        for r in active_merged
         if normalize_category(r.get("category")) == "Land"
         and (bool(existing_ids_by_cat.get("Land")) or notify_initial)
-        and r.get("id") not in all_existing_ids
+        and _is_truly_new(r)
     ]
 
     extra_summary = _build_other_categories_summary(
@@ -343,7 +385,7 @@ def notify_if_configured(
     if not new_commercial:
         if notify_empty or new_residential or new_land:
             msg = build_no_new_message(
-                findauction_merged,
+                active_merged,
                 dashboard_url=dashboard_url,
                 extra_summary=extra_summary,
             )

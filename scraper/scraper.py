@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scrape Commercial, Residential, and Land bank auctions for TG & AP from FindAuction."""
+"""Scrape Commercial, Residential, and Land bank auctions for TG & AP from BAANKNET & FindAuction."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from notifier import notify_if_configured  # noqa: E402
 from utils import (  # noqa: E402
     ALLOWED_SOURCES,
     USER_AGENT,
+    dedupe_against_baanknet,
     filter_records,
     is_ap_or_telangana,
     is_upcoming,
@@ -47,6 +48,11 @@ logging.basicConfig(
 logger = logging.getLogger("scraper")
 
 FINDAUCTION_BASE = "https://findauction.in"
+BAANKNET_FILTER_URL = "https://baanknet.com/api/v1/property/detail/property-filter"
+BAANKNET_STATES_URL = "https://baanknet.com/api/v1/common/states"
+BAANKNET_STATE_IDS_FALLBACK = {"Andhra Pradesh": 2, "Telangana": 32}
+
+TARGET_STATES = ["Telangana", "Andhra Pradesh"]
 TARGET_STATE_SLUGS: dict[str, str] = {
     "Telangana": "telangana",
     "Andhra Pradesh": "andhra+pradesh",
@@ -63,27 +69,43 @@ _EXCLUDED_VEHICLE_RE = re.compile(
 )
 
 
-def _session() -> requests.Session:
+def _session(*, baanknet: bool = False) -> requests.Session:
     retry = Retry(
         total=5,
         connect=5,
         read=5,
         backoff_factor=1.5,
         status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset({"GET", "HEAD"}),
+        allowed_methods=frozenset({"GET", "POST", "HEAD"}),
         raise_on_status=False,
     )
     adapter = HTTPAdapter(max_retries=retry)
     s = requests.Session()
     s.mount("https://", adapter)
     s.mount("http://", adapter)
-    s.headers.update(
-        {
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "en-IN,en;q=0.9",
-        }
-    )
+
+    if baanknet:
+        s.headers.update(
+            {
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+                "Accept-Language": "en-IN,en;q=0.9",
+                "Referer": "https://baanknet.com/",
+                "Origin": "https://baanknet.com",
+            }
+        )
+        try:
+            s.get("https://baanknet.com/", timeout=30)
+        except requests.RequestException as exc:
+            logger.debug("BAANKNET homepage warm-up failed: %s", exc)
+    else:
+        s.headers.update(
+            {
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-IN,en;q=0.9",
+            }
+        )
     return s
 
 
@@ -91,6 +113,218 @@ def _clean_text(text: str | None) -> str:
     if not text:
         return ""
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _baanknet_detail_url(property_detail_id: int | str) -> str:
+    """BAANKNET SPA links use SHA-1 of `/property-detail/{id}` as the second path segment."""
+    path = f"/property-detail/{property_detail_id}"
+    route_hash = hashlib.sha1(path.encode("utf-8")).hexdigest()
+    return f"https://baanknet.com{path}/{route_hash}"
+
+
+def _baanknet_state_ids(session: requests.Session) -> dict[str, int]:
+    try:
+        resp = session.get(BAANKNET_STATES_URL, params={"countryId": 101}, timeout=30)
+        if resp.ok:
+            mapping: dict[str, int] = {}
+            for row in resp.json().get("data") or []:
+                name = row.get("name")
+                if name in TARGET_STATES:
+                    mapping[name] = int(row["id"])
+            if mapping:
+                return mapping
+    except requests.RequestException as exc:
+        logger.warning("BAANKNET state list failed (%s); using fallback IDs", exc)
+    return dict(BAANKNET_STATE_IDS_FALLBACK)
+
+
+def _map_baanknet_category(prop_type: str, sub_type: str, heading: str) -> str | None:
+    if _EXCLUDED_VEHICLE_RE.search(prop_type) or _EXCLUDED_VEHICLE_RE.search(sub_type):
+        return None
+    pt_low = prop_type.lower()
+    st_low = sub_type.lower()
+
+    if "commercial" in pt_low or "industrial" in pt_low:
+        return "Commercial"
+    if "agriculture" in pt_low or any(k in st_low for k in ("land", "plot", "site")):
+        return "Land"
+    if "residential" in pt_low:
+        return "Residential"
+    if "other" in pt_low:
+        combined = f"{sub_type} {heading}".lower()
+        if any(
+            k in combined
+            for k in (
+                "commercial",
+                "office",
+                "shop",
+                "industrial",
+                "factory",
+                "shed",
+                "warehouse",
+                "hotel",
+            )
+        ):
+            return "Commercial"
+        if any(k in combined for k in ("land", "plot", "site", "agri")):
+            return "Land"
+        if any(k in combined for k in ("flat", "house", "apartment", "villa", "residential")):
+            return "Residential"
+    return None
+
+
+def _format_baanknet_area(area_val: Any, unit_abb: Any) -> str | None:
+    if not isinstance(area_val, (int, float)) or area_val <= 0:
+        return None
+    unit = _clean_text(str(unit_abb or ""))
+    num_str = str(int(area_val)) if float(area_val).is_integer() else f"{float(area_val):.2f}".rstrip("0").rstrip(".")
+    return f"{num_str} {unit}".strip()
+
+
+def _format_officer_phone(raw: Any) -> str | None:
+    if not raw:
+        return None
+    digits = re.sub(r"[^\d+]", "", str(raw).strip())
+    if len(re.sub(r"\D", "", digits)) < 7:
+        return None
+    return digits
+
+
+def _parse_baanknet_hit(hit: dict[str, Any], state_name: str) -> dict[str, Any] | None:
+    src = hit.get("_source") if isinstance(hit, dict) else None
+    if not isinstance(src, dict):
+        return None
+    if not src.get("isAuctionAvailable"):
+        return None
+
+    auction_date = parse_auction_date(str(src.get("auctionStartTime") or ""))
+    if not is_upcoming(auction_date):
+        return None
+
+    detail_id = src.get("propertyDetailId")
+    if detail_id is None:
+        return None
+
+    prop_type = _clean_text(str(src.get("propertyType") or ""))
+    sub_type = _clean_text(str(src.get("propertySubType") or ""))
+    heading = _clean_text(str(src.get("propertyHeading") or ""))
+    category = _map_baanknet_category(prop_type, sub_type, heading)
+    if category is None:
+        return None
+
+    city = _clean_text(str(src.get("cityName") or ""))
+    district = _clean_text(str(src.get("districtName") or ""))
+    locality = _clean_text(str(src.get("locality") or ""))
+    if heading and len(heading) <= 140:
+        title = heading
+    else:
+        loc_text = ", ".join(p for p in (locality, city) if p) or district or state_name
+        title = f"{sub_type or prop_type or category} in {loc_text}"
+
+    poss_raw = _clean_text(str(src.get("propertyPossessionType") or ""))
+    possession: str | None = None
+    if poss_raw:
+        possession = poss_raw if "possession" in poss_raw.lower() else f"{poss_raw} Possession"
+
+    officer_raw = _clean_text(str(src.get("inspectionName") or ""))
+    officer_name = officer_raw.title() if officer_raw.isupper() else (officer_raw or None)
+    officer_phone = _format_officer_phone(src.get("inspectionMobileNo"))
+    emd_deadline = parse_auction_date(str(src.get("emdEndTime") or ""))
+
+    price = src.get("propertyPrice")
+    reserve = float(price) if isinstance(price, (int, float)) and price > 0 else None
+    auction_id = str(src.get("propertyUniqueId") or detail_id)
+
+    rec = make_record(
+        source="baanknet",
+        category=category,
+        auction_id=auction_id,
+        bank_name=_clean_text(str(src.get("bankName") or "")) or "Unknown",
+        property_type=sub_type or prop_type or category,
+        city=city,
+        district=district,
+        state=_clean_text(str(src.get("stateName") or "")) or state_name,
+        reserve_price=reserve,
+        auction_date=auction_date,
+        detail_url=_baanknet_detail_url(detail_id),
+        listing_portal="BaankNet",
+        title=title,
+        area=_format_baanknet_area(src.get("area"), src.get("measurementAbb")),
+        possession=possession,
+        emd_deadline=emd_deadline,
+        officer_name=officer_name,
+        officer_phone=officer_phone,
+    )
+    return rec if is_ap_or_telangana(rec) else None
+
+
+def scrape_baanknet(
+    states: list[str] | None = None,
+    page_size: int = 25,
+    max_pages: int | None = None,
+) -> list[dict[str, Any]]:
+    """Scrape public BAANKNET listings (all 12 PSBs) for Telangana & Andhra Pradesh."""
+    target_states = states or TARGET_STATES
+    if max_pages is None:
+        max_pages = int(os.environ.get("BAANKNET_MAX_PAGES", "8"))
+    if max_pages <= 0:
+        max_pages = 100
+
+    session = _session(baanknet=True)
+    session.headers["Content-Type"] = "application/json"
+    state_ids = _baanknet_state_ids(session)
+
+    records: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for state in target_states:
+        state_id = state_ids.get(state)
+        if not state_id:
+            continue
+
+        for page in range(1, max_pages + 1):
+            body = {
+                "search": {"stateId": state_id},
+                "range": {},
+                "sort": {"type": "mostrecent", "postedSince": ""},
+                "page": page,
+                "limit": page_size,
+            }
+            try:
+                resp = session.post(BAANKNET_FILTER_URL, json=body, timeout=60)
+                if not resp.ok:
+                    logger.warning("BAANKNET %s page %s HTTP %s", state, page, resp.status_code)
+                    break
+            except requests.RequestException as exc:
+                logger.warning("BAANKNET %s page %s failed: %s", state, page, exc)
+                break
+
+            payload = resp.json().get("data") or {}
+            hits = payload.get("data") or []
+            total_pages = int(payload.get("totalPages") or 1)
+
+            added = 0
+            for hit in hits:
+                rec = _parse_baanknet_hit(hit, state)
+                if rec and rec["id"] not in seen_ids:
+                    seen_ids.add(rec["id"])
+                    records.append(rec)
+                    added += 1
+
+            logger.info(
+                "BAANKNET %s page %s/%s -> %s hits (%s upcoming added, total %s)",
+                state,
+                page,
+                total_pages,
+                len(hits),
+                added,
+                len(records),
+            )
+            if page >= total_pages or not hits:
+                break
+            time.sleep(0.3)
+
+    return records
 
 
 def _parse_title_parts(title: str, default_type: str = "Commercial") -> tuple[str, str, str]:
@@ -335,15 +569,16 @@ def load_existing() -> list[dict[str, Any]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Scrape FindAuction Commercial, Residential & Land properties for TG & AP."
+        description="Scrape BAANKNET & FindAuction Commercial, Residential & Land properties for TG & AP."
     )
     parser.add_argument("--no-notify", action="store_true", help="Skip sending Telegram notifications.")
-    parser.add_argument("--max-pages", type=int, default=None, help="Override SCRAPER_MAX_PAGES (Commercial).")
+    parser.add_argument("--baanknet-max-pages", type=int, default=None, help="Override BAANKNET_MAX_PAGES.")
+    parser.add_argument("--max-pages", type=int, default=None, help="Override SCRAPER_MAX_PAGES (FindAuction Commercial).")
     parser.add_argument(
         "--other-max-pages",
         type=int,
         default=None,
-        help="Override SCRAPER_OTHER_MAX_PAGES (Residential & Land).",
+        help="Override SCRAPER_OTHER_MAX_PAGES (FindAuction Residential & Land).",
     )
     args = parser.parse_args()
 
@@ -356,31 +591,31 @@ def main() -> int:
 
     scraped: list[dict[str, Any]] = []
     try:
-        scraped = scrape_findauction(
+        bn = scrape_baanknet(max_pages=args.baanknet_max_pages)
+        scraped.extend(bn)
+        logger.info("BAANKNET total scraped: %s", len(bn))
+    except Exception as exc:
+        logger.exception("BAANKNET scrape failed: %s", exc)
+
+    try:
+        fa = scrape_findauction(
             max_pages=args.max_pages,
             other_max_pages=args.other_max_pages,
         )
-        logger.info("FindAuction total scraped: %s", len(scraped))
+        scraped.extend(fa)
+        logger.info("FindAuction total scraped: %s", len(fa))
     except Exception as exc:
         logger.exception("FindAuction scrape failed: %s", exc)
 
-    print("Fetched", len(scraped), "normalized results")
-    for row in scraped[:10]:
-        print(
-            row.get("category"),
-            row.get("bankName"),
-            row.get("state"),
-            row.get("reservePrice"),
-            row.get("auctionDate"),
-        )
+    print("Fetched", len(scraped), "raw normalized results")
+    merged = dedupe_against_baanknet(filter_records(merge_records(existing, scraped)))
 
-    merged = filter_records(merge_records(existing, scraped))
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     with DATA_FILE.open("w", encoding="utf-8") as fh:
         json.dump(merged, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
-    logger.info("Wrote %s records to %s", len(merged), DATA_FILE)
+    logger.info("Wrote %s deduplicated records to %s", len(merged), DATA_FILE)
 
     if not args.no_notify:
         notify_if_configured(existing, merged)
@@ -393,7 +628,7 @@ def main() -> int:
             )
         return 0
 
-    logger.error("No auction records after merge; check upstream FindAuction pages")
+    logger.error("No auction records after merge; check upstream sources")
     return 1
 
 
