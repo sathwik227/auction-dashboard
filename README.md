@@ -62,6 +62,16 @@ GitHub Actions `schedule` crons can be delayed by hours on free tiers. To trigge
    - `https://bank-auction-list.vercel.app/api/cron?secret=<YOUR_CRON_SECRET>`
    - Timezone: **Asia/Kolkata**, Schedule: **10:00** and **19:00** daily.
 
+## Android Phone BAANKNET Sync (Termux, ₹0)
+
+BAANKNET blocks non-Indian/cloud datacenter IPs (such as GitHub Actions runners), while GitHub Actions runs FindAuction 24/7. You can sync **BAANKNET** in ~10 seconds from your Android phone using **Termux + Termux:API** (both installed from **F-Droid**, not Play Store) and Android's zero-battery-drain `JobScheduler`:
+
+```bash
+pkg install -y git && git clone https://github.com/sathwik227/auction-dashboard.git ~/auction-dashboard && bash ~/auction-dashboard/scripts/setup-termux.sh
+```
+
+This schedules `scripts/run-termux-baanknet.sh` (`--baanknet-only`) every 12 hours when internet is available, keeping `data/auctions.json` enriched with free PSB officer phone numbers & EMD deadlines.
+
 ## GitHub Actions
 
 - Workflow: `.github/workflows/scraper.yml`

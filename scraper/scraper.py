@@ -572,6 +572,8 @@ def main() -> int:
         description="Scrape BAANKNET & FindAuction Commercial, Residential & Land properties for TG & AP."
     )
     parser.add_argument("--no-notify", action="store_true", help="Skip sending Telegram notifications.")
+    parser.add_argument("--baanknet-only", action="store_true", help="Only scrape BAANKNET (keeps existing FindAuction records in data/auctions.json).")
+    parser.add_argument("--findauction-only", action="store_true", help="Only scrape FindAuction (keeps existing BAANKNET records in data/auctions.json).")
     parser.add_argument("--baanknet-max-pages", type=int, default=None, help="Override BAANKNET_MAX_PAGES.")
     parser.add_argument("--max-pages", type=int, default=None, help="Override SCRAPER_MAX_PAGES (FindAuction Commercial).")
     parser.add_argument(
@@ -590,22 +592,24 @@ def main() -> int:
             existing.append(item)
 
     scraped: list[dict[str, Any]] = []
-    try:
-        bn = scrape_baanknet(max_pages=args.baanknet_max_pages)
-        scraped.extend(bn)
-        logger.info("BAANKNET total scraped: %s", len(bn))
-    except Exception as exc:
-        logger.exception("BAANKNET scrape failed: %s", exc)
+    if not args.findauction_only:
+        try:
+            bn = scrape_baanknet(max_pages=args.baanknet_max_pages)
+            scraped.extend(bn)
+            logger.info("BAANKNET total scraped: %s", len(bn))
+        except Exception as exc:
+            logger.exception("BAANKNET scrape failed: %s", exc)
 
-    try:
-        fa = scrape_findauction(
-            max_pages=args.max_pages,
-            other_max_pages=args.other_max_pages,
-        )
-        scraped.extend(fa)
-        logger.info("FindAuction total scraped: %s", len(fa))
-    except Exception as exc:
-        logger.exception("FindAuction scrape failed: %s", exc)
+    if not args.baanknet_only:
+        try:
+            fa = scrape_findauction(
+                max_pages=args.max_pages,
+                other_max_pages=args.other_max_pages,
+            )
+            scraped.extend(fa)
+            logger.info("FindAuction total scraped: %s", len(fa))
+        except Exception as exc:
+            logger.exception("FindAuction scrape failed: %s", exc)
 
     print("Fetched", len(scraped), "raw normalized results")
     merged = dedupe_against_baanknet(filter_records(merge_records(existing, scraped)))
