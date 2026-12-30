@@ -1,9 +1,6 @@
 name: Daily auction scraper
 
 on:
-  schedule:
-    # 10:00 IST & 19:00 IST = 04:30 & 13:30 UTC
-    - cron: "30 4,13 * * *"
   workflow_dispatch:
     inputs:
       full_scrape:
@@ -38,7 +35,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
-        run: python scraper/scraper.py
+        run: python scraper/scraper.py --findauction-only
 
       - name: Commit updated data
         run: |

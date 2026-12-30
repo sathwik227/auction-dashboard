@@ -1,17 +1,37 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 
-LOCK_DIR="${TMPDIR:-$HOME/.cache}/baanknet-sync.lock"
+export HOME="${HOME:-/data/data/com.termux/files/home}"
+export PREFIX="/data/data/com.termux/files/usr"
+export PATH="${PREFIX}/bin:${PATH:-/system/bin}"
+export TMPDIR="${PREFIX}/tmp"
+
+LOG_FILE="${HOME}/baanknet-sync.log"
+if [[ ! -t 1 ]]; then
+  exec >> "${LOG_FILE}" 2>&1
+fi
+
+LOCK_DIR="${TMPDIR}/baanknet-sync.lock"
 mkdir -p "$(dirname "${LOCK_DIR}")"
 if ! mkdir "${LOCK_DIR}" 2>/dev/null; then
   echo "$(date -Is) Another BAANKNET sync is already running; exiting."
   exit 0
 fi
-trap 'rmdir "${LOCK_DIR}" 2>/dev/null || true' EXIT
+
+cleanup() {
+  rmdir "${LOCK_DIR}" 2>/dev/null || true
+  if command -v termux-wake-unlock >/dev/null 2>&1; then
+    termux-wake-unlock >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup EXIT
+
+if command -v termux-wake-lock >/dev/null 2>&1; then
+  termux-wake-lock >/dev/null 2>&1 || true
+fi
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="${HOME}/.config/auction-dashboard.env"
-LOG_FILE="${HOME}/baanknet-sync.log"
 
 if [[ -f "${ENV_FILE}" ]]; then
   # shellcheck disable=SC1090
