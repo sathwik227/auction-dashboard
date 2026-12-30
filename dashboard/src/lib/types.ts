@@ -1,5 +1,11 @@
 export type AuctionSource = "baanknet" | "findauction";
-export type PropertyCategory = "Commercial" | "Residential" | "Land";
+export type PropertyCategory =
+  | "Commercial"
+  | "Industrial"
+  | "Residential"
+  | "Land"
+  | "Machinery"
+  | "Vehicle";
 
 export interface AuctionRecord {
   id: string;
@@ -22,10 +28,16 @@ export interface AuctionRecord {
   emdDeadline?: string | null;
   officerName?: string | null;
   officerPhone?: string | null;
+  firstSeenAt?: string | null;
   scrapedAt: string;
 }
 
-export type SortOption = "date-asc" | "price-asc" | "price-desc" | "bank-asc";
+export type SortOption =
+  | "added-desc"
+  | "date-asc"
+  | "price-asc"
+  | "price-desc"
+  | "bank-asc";
 
 export interface AuctionFilters {
   query: string;
@@ -35,6 +47,7 @@ export interface AuctionFilters {
   propertyType: string;
   minPrice: string;
   maxPrice: string;
+  addedWithin: string;
   sortBy: SortOption;
 }
 
@@ -46,5 +59,6 @@ export const emptyFilters: AuctionFilters = {
   propertyType: "",
   minPrice: "",
   maxPrice: "",
+  addedWithin: "",
   sortBy: "date-asc",
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { detailLinkLabel, formatInr, formatInrShort, getRecordCategory } from "@/lib/auctions";
+import { detailLinkLabel, formatAddedDate, formatInr, formatInrShort, getRecordCategory } from "@/lib/auctions";
 import type { AuctionRecord, PropertyCategory } from "@/lib/types";
 
 const categoryStyles: Record<
@@ -12,6 +12,10 @@ const categoryStyles: Record<
     label: "Commercial",
     badgeClass: "bg-sky-50 text-sky-700 border-sky-200/80",
   },
+  Industrial: {
+    label: "Industrial & Factory",
+    badgeClass: "bg-orange-50 text-orange-700 border-orange-200/80",
+  },
   Residential: {
     label: "Residential",
     badgeClass: "bg-violet-50 text-violet-700 border-violet-200/80",
@@ -19,6 +23,14 @@ const categoryStyles: Record<
   Land: {
     label: "Land & Plot",
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+  },
+  Machinery: {
+    label: "Machinery",
+    badgeClass: "bg-cyan-50 text-cyan-700 border-cyan-200/80",
+  },
+  Vehicle: {
+    label: "Vehicle",
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200/80",
   },
 };
 
@@ -66,6 +78,7 @@ export function PropertyCard({ auction }: PropertyCardProps) {
 
   const shortPrice = formatInrShort(auction.reservePrice);
   const fullPrice = formatInr(auction.reservePrice);
+  const addedLabel = formatAddedDate(auction.firstSeenAt || auction.scrapedAt);
 
   return (
     <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
@@ -219,6 +232,29 @@ export function PropertyCard({ auction }: PropertyCardProps) {
               </strong>
             </span>
           </div>
+
+          {/* Added Date */}
+          {addedLabel && (
+            <div className="flex items-center gap-2">
+              <svg
+                className="h-4 w-4 shrink-0 text-slate-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 6v6l4 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span>
+                <span className="text-slate-500">Added: </span>
+                <strong className="font-medium text-slate-700">{addedLabel}</strong>
+              </span>
+            </div>
+          )}
 
           {/* EMD Deadline */}
           {auction.emdDeadline && (

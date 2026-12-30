@@ -5,8 +5,11 @@ export type BotCommandName =
   | "all"
   | "tg"
   | "ap"
+  | "industrial"
   | "residential"
   | "land"
+  | "machinery"
+  | "vehicle"
   | "refresh"
   | "help";
 
@@ -79,6 +82,15 @@ export function parseCommand(text: string | undefined): ParsedCommand | null {
   }
   if (cmd === "commercial") {
     return { command: "all", arg };
+  }
+  if (cmd === "industrial" || cmd === "factory") {
+    return { command: "industrial", arg };
+  }
+  if (cmd === "machinery" || cmd === "plant") {
+    return { command: "machinery", arg };
+  }
+  if (cmd === "vehicle" || cmd === "vehicles" || cmd === "car" || cmd === "cars") {
+    return { command: "vehicle", arg };
   }
   if (
     cmd === "tg" ||
@@ -327,16 +339,19 @@ export function buildListingMessages(
 
 export function buildHelpMessage(): string {
   return [
-    "🤖 <b>FindAuction Bot Commands</b>",
+    "🤖 <b>FindAuction &amp; BAANKNET Bot Commands</b>",
     "",
-    "<b>Commercial (full list):</b>",
+    "<b>Commercial &amp; Industrial:</b>",
     "• /tg — Upcoming Telangana commercial auctions",
     "• /ap — Upcoming Andhra Pradesh commercial auctions",
+    "• /industrial — e.g. <code>/industrial tg</code> or <code>/industrial ap</code>",
     "• /all — All upcoming TG &amp; AP commercial auctions",
     "",
-    "<b>Residential &amp; Land (latest 15 + dashboard link):</b>",
+    "<b>Other Categories (latest 15 + dashboard link):</b>",
     "• /residential — e.g. <code>/residential tg</code> or <code>/residential hyderabad</code>",
     "• /land — e.g. <code>/land ap</code> or <code>/land vijayawada</code>",
+    "• /machinery — Plant &amp; machinery auctions",
+    "• /vehicle — Vehicle &amp; car auctions",
     "",
     "• /refresh — Run live FindAuction scrape now",
     "• /help — Show this menu",
@@ -354,12 +369,20 @@ export function buildHelpKeyboard(dashboardUrl?: string): InlineKeyboardMarkup {
         { text: "🏢 Commercial AP", callback_data: "cmd:ap" },
       ],
       [
+        { text: "🏭 Industrial TG", callback_data: "cmd:industrial:tg" },
+        { text: "🏭 Industrial AP", callback_data: "cmd:industrial:ap" },
+      ],
+      [
         { text: "🏠 Residential TG", callback_data: "cmd:residential:tg" },
         { text: "🏠 Residential AP", callback_data: "cmd:residential:ap" },
       ],
       [
         { text: "🌾 Land TG", callback_data: "cmd:land:tg" },
         { text: "🌾 Land AP", callback_data: "cmd:land:ap" },
+      ],
+      [
+        { text: "⚙️ Machinery", callback_data: "cmd:machinery" },
+        { text: "🚗 Vehicles", callback_data: "cmd:vehicle" },
       ],
       [
         { text: "🔄 Refresh Now", callback_data: "cmd:refresh" },

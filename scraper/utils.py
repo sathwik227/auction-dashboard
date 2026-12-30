@@ -8,8 +8,17 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 ALLOWED_SOURCES = frozenset({"baanknet", "findauction"})
-VALID_CATEGORIES = ("Commercial", "Residential", "Land")
+VALID_CATEGORIES = ("Commercial", "Industrial", "Residential", "Land", "Machinery", "Vehicle")
 IST = timezone(timedelta(hours=5, minutes=30))
+
+_CATEGORY_PRIORITY = {
+    "Industrial": 6,
+    "Commercial": 5,
+    "Machinery": 4,
+    "Vehicle": 3,
+    "Land": 2,
+    "Residential": 1,
+}
 
 _PSB_ALIASES = {
     "sbi": "statebankofindia",
@@ -189,11 +198,34 @@ def normalize_category(category: str | None) -> str:
     if not category:
         return "Commercial"
     low = category.strip().lower()
-    if low == "residential":
+    if any(k in low for k in ("industrial", "factory")):
+        return "Industrial"
+    if any(k in low for k in ("machinery", "plant")):
+        return "Machinery"
+    if any(k in low for k in ("vehicle", "car")):
+        return "Vehicle"
+    if any(k in low for k in ("residential", "flat", "house")):
         return "Residential"
-    if low == "land":
+    if any(k in low for k in ("land", "plot", "agriculture")):
         return "Land"
     return "Commercial"
+
+
+def normalize_iso_timestamp(value: str | None) -> str | None:
+    if not value or not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    if cleaned.endswith("Z"):
+        cleaned = cleaned[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(cleaned)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def normalize_bank_key(bank_name: str | None) -> str:
@@ -256,8 +288,10 @@ def make_record(
     emd_deadline: str | None = None,
     officer_name: str | None = None,
     officer_phone: str | None = None,
+    first_seen_at: str | None = None,
 ) -> dict[str, Any]:
     portal_id = auction_id
+    scraped_at = utc_now_iso()
     record: dict[str, Any] = {
         "id": f"{source}:{portal_id}",
         "source": source,
@@ -271,7 +305,8 @@ def make_record(
         "reservePrice": reserve_price,
         "auctionDate": auction_date,
         "detailUrl": detail_url,
-        "scrapedAt": utc_now_iso(),
+        "firstSeenAt": normalize_iso_timestamp(first_seen_at) or scraped_at,
+        "scrapedAt": scraped_at,
     }
     if listing_portal and listing_portal.strip():
         record["listingPortal"] = listing_portal.strip()
@@ -300,6 +335,8 @@ def merge_records(existing: list[dict], incoming: list[dict]) -> list[dict]:
             continue
         norm = dict(item)
         norm["category"] = normalize_category(norm.get("category"))
+        if not norm.get("firstSeenAt"):
+            norm["firstSeenAt"] = normalize_iso_timestamp(norm.get("scrapedAt")) or norm.get("scrapedAt")
         by_id[rid] = norm
 
     for item in incoming:
@@ -308,12 +345,22 @@ def merge_records(existing: list[dict], incoming: list[dict]) -> list[dict]:
             continue
         norm_in = dict(item)
         norm_in["category"] = normalize_category(norm_in.get("category"))
+        if not norm_in.get("firstSeenAt"):
+            norm_in["firstSeenAt"] = normalize_iso_timestamp(norm_in.get("scrapedAt")) or norm_in.get("scrapedAt")
         prev = by_id.get(rid)
         if not prev:
             by_id[rid] = norm_in
             continue
         if (norm_in.get("scrapedAt") or "") >= (prev.get("scrapedAt") or ""):
-            if prev.get("category") == "Commercial" and norm_in.get("category") != "Commercial":
-                norm_in["category"] = "Commercial"
+            prev_cat = prev.get("category") or "Commercial"
+            in_cat = norm_in.get("category") or "Commercial"
+            if _CATEGORY_PRIORITY.get(prev_cat, 0) > _CATEGORY_PRIORITY.get(in_cat, 0):
+                norm_in["category"] = prev_cat
+            prev_first = prev.get("firstSeenAt") or prev.get("scrapedAt") or ""
+            in_first = norm_in.get("firstSeenAt") or norm_in.get("scrapedAt") or ""
+            if prev_first and in_first:
+                norm_in["firstSeenAt"] = min(prev_first, in_first)
+            elif prev_first:
+                norm_in["firstSeenAt"] = prev_first
             by_id[rid] = norm_in
     return sorted(by_id.values(), key=lambda x: (x.get("auctionDate") or "", x.get("id") or ""))

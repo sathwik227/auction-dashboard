@@ -152,8 +152,11 @@ function parseCallbackData(
     cmd === "tg" ||
     cmd === "ap" ||
     cmd === "all" ||
+    cmd === "industrial" ||
     cmd === "residential" ||
     cmd === "land" ||
+    cmd === "machinery" ||
+    cmd === "vehicle" ||
     cmd === "refresh" ||
     cmd === "help"
   ) {
@@ -231,18 +234,60 @@ async function handleCommand(
     return;
   }
 
-  if (command === "residential" || command === "land") {
-    const category = command === "residential" ? "Residential" : "Land";
-    const icon = command === "residential" ? "🏠" : "🌾";
-    const titleLabel =
-      command === "residential" ? "Residential" : "Land &amp; Plot";
-    const pool = records.filter((r) => getRecordCategory(r) === category);
+  if (command === "industrial") {
+    const pool = records.filter((r) => getRecordCategory(r) === "Industrial");
     const filtered = filterByQueryArg(pool, arg);
     const msgs = buildListingMessages(filtered.records, {
-      heading: `${icon} <b>${titleLabel} Bank Auctions (${escapeHtml(filtered.label)})</b>`,
+      heading: `🏭 <b>Industrial &amp; Factory Auctions (${escapeHtml(filtered.label)})</b>`,
       dashboardLink: buildDashboardCategoryUrl(
         dashboardUrl,
-        category,
+        "Industrial",
+        filtered.stateParam,
+      ),
+      maxItems: 25,
+    });
+    await sendChunked(botToken, chatId, msgs);
+    return;
+  }
+
+  if (
+    command === "residential" ||
+    command === "land" ||
+    command === "machinery" ||
+    command === "vehicle"
+  ) {
+    const config = {
+      residential: {
+        category: "Residential" as const,
+        icon: "🏠",
+        label: "Residential",
+      },
+      land: {
+        category: "Land" as const,
+        icon: "🌾",
+        label: "Land &amp; Plot",
+      },
+      machinery: {
+        category: "Machinery" as const,
+        icon: "⚙️",
+        label: "Plant &amp; Machinery",
+      },
+      vehicle: {
+        category: "Vehicle" as const,
+        icon: "🚗",
+        label: "Vehicles &amp; Cars",
+      },
+    }[command];
+
+    const pool = records.filter(
+      (r) => getRecordCategory(r) === config.category,
+    );
+    const filtered = filterByQueryArg(pool, arg);
+    const msgs = buildListingMessages(filtered.records, {
+      heading: `${config.icon} <b>${config.label} Auctions (${escapeHtml(filtered.label)})</b>`,
+      dashboardLink: buildDashboardCategoryUrl(
+        dashboardUrl,
+        config.category,
         filtered.stateParam,
       ),
       maxItems: OTHER_CAT_MAX_ITEMS,

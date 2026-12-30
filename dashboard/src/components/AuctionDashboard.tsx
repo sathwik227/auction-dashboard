@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { filterAuctions, getRecordCategory, uniqueSorted } from "@/lib/auctions";
-import type { AuctionFilters, AuctionRecord, PropertyCategory } from "@/lib/types";
+import type {
+  AuctionFilters,
+  AuctionRecord,
+  PropertyCategory,
+  SortOption,
+} from "@/lib/types";
 import { emptyFilters } from "@/lib/types";
 
 import { FilterBar } from "./FilterBar";
@@ -17,8 +22,13 @@ function parseCategoryParam(raw: string | null): PropertyCategory | "" {
   if (!raw) return "";
   const low = raw.trim().toLowerCase();
   if (low === "commercial") return "Commercial";
+  if (low === "industrial" || low === "factory") return "Industrial";
   if (low === "residential") return "Residential";
   if (low === "land") return "Land";
+  if (low === "machinery" || low === "plant") return "Machinery";
+  if (low === "vehicle" || low === "vehicles" || low === "car" || low === "cars") {
+    return "Vehicle";
+  }
   return "";
 }
 
@@ -32,6 +42,27 @@ function parseStateParam(raw: string | null): string {
   return "";
 }
 
+function parseAddedParam(raw: string | null): string {
+  if (!raw) return "";
+  const clean = raw.trim();
+  return ["1", "3", "7", "14"].includes(clean) ? clean : "";
+}
+
+function parseSortParam(raw: string | null): SortOption | null {
+  if (!raw) return null;
+  const clean = raw.trim();
+  if (
+    clean === "added-desc" ||
+    clean === "date-asc" ||
+    clean === "price-asc" ||
+    clean === "price-desc" ||
+    clean === "bank-asc"
+  ) {
+    return clean;
+  }
+  return null;
+}
+
 export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
   const [filters, setFilters] = useState<AuctionFilters>(emptyFilters);
 
@@ -39,12 +70,16 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
     const params = new URLSearchParams(window.location.search);
     const cat = parseCategoryParam(params.get("category"));
     const st = parseStateParam(params.get("state"));
-    if (!cat && !st) return;
+    const added = parseAddedParam(params.get("added"));
+    const sort = parseSortParam(params.get("sort"));
+    if (!cat && !st && !added && !sort) return;
     queueMicrotask(() => {
       setFilters((prev) => ({
         ...prev,
         category: cat || prev.category,
         state: st || prev.state,
+        addedWithin: added || prev.addedWithin,
+        sortBy: sort || prev.sortBy,
       }));
     });
   }, []);
@@ -71,6 +106,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
   const filtered = useMemo(() => {
     const minPrice = filters.minPrice ? Number(filters.minPrice) : null;
     const maxPrice = filters.maxPrice ? Number(filters.maxPrice) : null;
+    const addedDays = filters.addedWithin ? Number(filters.addedWithin) : null;
     return filterAuctions(initialRecords, {
       query: filters.query,
       category: filters.category,
@@ -79,32 +115,32 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
       propertyType: filters.propertyType,
       minPrice: Number.isFinite(minPrice) ? minPrice : null,
       maxPrice: Number.isFinite(maxPrice) ? maxPrice : null,
+      addedWithinDays: Number.isFinite(addedDays) ? addedDays : null,
       sortBy: filters.sortBy,
     });
   }, [initialRecords, filters]);
 
   const stats = useMemo(() => {
-    const commercialCount = initialRecords.filter(
-      (r) => getRecordCategory(r) === "Commercial",
-    ).length;
-    const residentialCount = initialRecords.filter(
-      (r) => getRecordCategory(r) === "Residential",
-    ).length;
-    const landCount = initialRecords.filter(
-      (r) => getRecordCategory(r) === "Land",
-    ).length;
-    const telanganaCount = initialRecords.filter(
-      (r) => r.state === "Telangana",
-    ).length;
-    const andhraCount = initialRecords.filter(
-      (r) => r.state === "Andhra Pradesh",
-    ).length;
+    const counts: Record<PropertyCategory, number> = {
+      Commercial: 0,
+      Industrial: 0,
+      Residential: 0,
+      Land: 0,
+      Machinery: 0,
+      Vehicle: 0,
+    };
+    let telanganaCount = 0;
+    let andhraCount = 0;
+    for (const r of initialRecords) {
+      counts[getRecordCategory(r)] += 1;
+      if (r.state === "Telangana") telanganaCount += 1;
+      else if (r.state === "Andhra Pradesh") andhraCount += 1;
+    }
 
     return {
       total: initialRecords.length,
-      commercialCount,
-      residentialCount,
-      landCount,
+      counts,
+      commIndCount: counts.Commercial + counts.Industrial,
       telanganaCount,
       andhraCount,
     };
@@ -112,9 +148,16 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
 
   const categoryTabs: Array<{ value: string; label: string; count: number }> = [
     { value: "", label: "All Properties", count: stats.total },
-    { value: "Commercial", label: "Commercial", count: stats.commercialCount },
-    { value: "Residential", label: "Residential", count: stats.residentialCount },
-    { value: "Land", label: "Land & Plot", count: stats.landCount },
+    { value: "Commercial", label: "Commercial", count: stats.counts.Commercial },
+    {
+      value: "Industrial",
+      label: "Industrial & Factory",
+      count: stats.counts.Industrial,
+    },
+    { value: "Residential", label: "Residential", count: stats.counts.Residential },
+    { value: "Land", label: "Land & Plot", count: stats.counts.Land },
+    { value: "Machinery", label: "Machinery", count: stats.counts.Machinery },
+    { value: "Vehicle", label: "Vehicles", count: stats.counts.Vehicle },
   ];
 
   const handleClearFilters = () => {
@@ -139,7 +182,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
             Bank Property Auctions
           </h1>
           <p className="mt-1 text-sm text-slate-600 sm:text-base">
-            Upcoming Commercial, Residential &amp; Land auctions in AP &amp; Telangana from BAANKNET &amp; FindAuction.
+            Upcoming Commercial, Industrial &amp; Factory, Residential, Land, Machinery &amp; Vehicle auctions from BAANKNET &amp; FindAuction.
           </p>
         </div>
 
@@ -150,8 +193,8 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
             <p className="text-lg font-bold text-slate-900">{stats.total}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <p className="text-xs font-medium text-slate-500">Commercial</p>
-            <p className="text-lg font-bold text-sky-600">{stats.commercialCount}</p>
+            <p className="text-xs font-medium text-slate-500">Comm. &amp; Ind.</p>
+            <p className="text-lg font-bold text-sky-600">{stats.commIndCount}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <p className="text-xs font-medium text-slate-500">Telangana</p>
@@ -179,7 +222,7 @@ export function AuctionDashboard({ initialRecords }: AuctionDashboardProps) {
                   propertyType: "",
                 }))
               }
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
                 active
                   ? "bg-slate-900 text-white shadow-xs"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"

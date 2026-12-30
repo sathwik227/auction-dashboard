@@ -3,10 +3,32 @@ import type { AuctionRecord, PropertyCategory } from "./types";
 const ALLOWED_SOURCES = new Set<string>(["baanknet", "findauction"]);
 
 export function getRecordCategory(item: AuctionRecord): PropertyCategory {
-  if (item.category === "Residential" || item.category === "Land") {
+  if (
+    item.category === "Industrial" ||
+    item.category === "Residential" ||
+    item.category === "Land" ||
+    item.category === "Machinery" ||
+    item.category === "Vehicle"
+  ) {
     return item.category;
   }
   return "Commercial";
+}
+
+export function getAddedTimestamp(item: AuctionRecord): string {
+  return item.firstSeenAt || item.scrapedAt || "";
+}
+
+export function formatAddedDate(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return "";
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(ms));
 }
 
 export function todayIstDateString(): string {
@@ -57,10 +79,15 @@ export function filterAuctions(
     propertyType: string;
     minPrice: number | null;
     maxPrice: number | null;
+    addedWithinDays?: number | null;
     sortBy?: string;
   },
 ): AuctionRecord[] {
   const q = filters.query.trim().toLowerCase();
+  const minAddedMs =
+    filters.addedWithinDays != null && filters.addedWithinDays > 0
+      ? Date.now() - filters.addedWithinDays * 86_400_000
+      : null;
 
   const filtered = records.filter((item) => {
     const category = getRecordCategory(item);
@@ -72,6 +99,13 @@ export function filterAuctions(
       !item.propertyType.toLowerCase().includes(filters.propertyType.toLowerCase())
     ) {
       return false;
+    }
+
+    if (minAddedMs != null) {
+      const addedMs = Date.parse(getAddedTimestamp(item));
+      if (!Number.isFinite(addedMs) || addedMs < minAddedMs) {
+        return false;
+      }
     }
 
     const price = item.reservePrice;
@@ -106,6 +140,15 @@ export function filterAuctions(
 
   if (filters.sortBy) {
     filtered.sort((a, b) => {
+      if (filters.sortBy === "added-desc") {
+        const tsA = getAddedTimestamp(a);
+        const tsB = getAddedTimestamp(b);
+        if (tsA !== tsB) return tsB.localeCompare(tsA);
+        const numA = /^\d+$/.test(a.auctionId) ? Number(a.auctionId) : 0;
+        const numB = /^\d+$/.test(b.auctionId) ? Number(b.auctionId) : 0;
+        if (numA !== numB) return numB - numA;
+        return b.id.localeCompare(a.id);
+      }
       if (filters.sortBy === "price-asc") {
         return (a.reservePrice ?? Infinity) - (b.reservePrice ?? Infinity);
       }

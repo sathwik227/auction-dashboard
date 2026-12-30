@@ -58,15 +58,15 @@ TARGET_STATE_SLUGS: dict[str, str] = {
     "Andhra Pradesh": "andhra+pradesh",
 }
 TARGET_CATEGORIES: list[tuple[str, str, str]] = [
+    ("Industrial", "bank-property", "industrial"),
+    ("Industrial", "bank-property", "factory"),
     ("Commercial", "commercial", "commercial"),
+    ("Machinery", "bank-property", "machinery"),
+    ("Vehicle", "cars", "vehicle"),
     ("Residential", "bank-property", "residential"),
     ("Residential", "bank-property", "flat"),
     ("Land", "bank-property", "land"),
 ]
-_EXCLUDED_VEHICLE_RE = re.compile(
-    r"\b(car|cars|vehicle|vehicles|two\s*wheeler|scooter|motorcycle|truck|bus|auto\s*rickshaw)\b",
-    re.IGNORECASE,
-)
 
 
 def _session(*, baanknet: bool = False) -> requests.Session:
@@ -139,38 +139,49 @@ def _baanknet_state_ids(session: requests.Session) -> dict[str, int]:
 
 
 def _map_baanknet_category(prop_type: str, sub_type: str, heading: str) -> str | None:
-    if _EXCLUDED_VEHICLE_RE.search(prop_type) or _EXCLUDED_VEHICLE_RE.search(sub_type):
-        return None
     pt_low = prop_type.lower()
     st_low = sub_type.lower()
+    combined = f"{pt_low} {st_low} {heading.lower()}".strip()
 
-    if "commercial" in pt_low or "industrial" in pt_low:
+    if any(
+        k in combined
+        for k in (
+            "vehicle",
+            "car ",
+            " cars",
+            "truck",
+            "bus ",
+            "scooter",
+            "motorcycle",
+            "two wheeler",
+            "auto rickshaw",
+            "tractor",
+        )
+    ):
+        return "Vehicle"
+    if any(k in combined for k in ("machinery", "plant", "equipment")):
+        return "Machinery"
+    if any(k in f"{pt_low} {st_low}" for k in ("industrial", "factory", "shed", "warehouse", "godown", "mill")):
+        return "Industrial"
+    if "commercial" in pt_low:
         return "Commercial"
     if "agriculture" in pt_low or any(k in st_low for k in ("land", "plot", "site")):
         return "Land"
     if "residential" in pt_low:
         return "Residential"
-    if "other" in pt_low:
-        combined = f"{sub_type} {heading}".lower()
-        if any(
-            k in combined
-            for k in (
-                "commercial",
-                "office",
-                "shop",
-                "industrial",
-                "factory",
-                "shed",
-                "warehouse",
-                "hotel",
-            )
-        ):
+    if "other" in pt_low or not pt_low:
+        if any(k in combined for k in ("industrial", "factory", "shed", "warehouse", "godown", "mill")):
+            return "Industrial"
+        if any(k in combined for k in ("machinery", "plant")):
+            return "Machinery"
+        if any(k in combined for k in ("commercial", "office", "shop", "hotel")):
             return "Commercial"
         if any(k in combined for k in ("land", "plot", "site", "agri")):
             return "Land"
         if any(k in combined for k in ("flat", "house", "apartment", "villa", "residential")):
             return "Residential"
-    return None
+        return "Commercial" if combined else None
+    return "Commercial"
 
 
 def _format_baanknet_area(area_val: Any, unit_abb: Any) -> str | None:
@@ -254,6 +265,7 @@ def _parse_baanknet_hit(hit: dict[str, Any], state_name: str) -> dict[str, Any] 
         emd_deadline=emd_deadline,
         officer_name=officer_name,
         officer_phone=officer_phone,
+        first_seen_at=str(src.get("createdOn") or "") or None,
     )
     return rec if is_ap_or_telangana(rec) else None
 
@@ -381,9 +393,6 @@ def parse_findauction_page(
         title = _clean_text(link_el.get_text(" ", strip=True))
         property_type, city, district = _parse_title_parts(title, default_type=norm_category)
 
-        if _EXCLUDED_VEHICLE_RE.search(property_type):
-            continue
-
         id_match = re.search(r"-(\d+)/?$", detail_url)
         auction_id = (
             id_match.group(1)
@@ -500,7 +509,7 @@ def scrape_findauction(
     seen_ids: set[str] = set()
 
     for category_name, path_prefix, category_slug in TARGET_CATEGORIES:
-        cat_max_pages = max_pages if category_name == "Commercial" else other_max_pages
+        cat_max_pages = max_pages if category_name in ("Commercial", "Industrial") else other_max_pages
         for state_name, state_slug in state_map.items():
             page = 1
             while page <= cat_max_pages:
@@ -589,6 +598,8 @@ def main() -> int:
         if r.get("source") in ALLOWED_SOURCES:
             item = dict(r)
             item["category"] = normalize_category(item.get("category"))
+            if not item.get("firstSeenAt") and item.get("scrapedAt"):
+                item["firstSeenAt"] = item["scrapedAt"]
             existing.append(item)
 
     scraped: list[dict[str, Any]] = []

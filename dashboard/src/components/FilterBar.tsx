@@ -21,6 +21,14 @@ const PRICE_PRESETS = [
   { label: "> ₹1 Cr", min: "10000000", max: "" },
 ];
 
+const ADDED_PRESETS = [
+  { label: "Any Time", value: "" },
+  { label: "Last 24h", value: "1" },
+  { label: "Last 3 Days", value: "3" },
+  { label: "Last 7 Days", value: "7" },
+  { label: "Last 14 Days", value: "14" },
+];
+
 export function FilterBar({
   filters,
   states,
@@ -43,6 +51,7 @@ export function FilterBar({
     Boolean(filters.propertyType),
     Boolean(filters.minPrice),
     Boolean(filters.maxPrice),
+    Boolean(filters.addedWithin),
     Boolean(filters.query),
   ].filter(Boolean).length;
 
@@ -55,6 +64,7 @@ export function FilterBar({
       propertyType: "",
       minPrice: "",
       maxPrice: "",
+      addedWithin: "",
       sortBy: filters.sortBy || "date-asc",
     });
   };
@@ -156,6 +166,7 @@ export function FilterBar({
               onChange={(e) => set({ sortBy: e.target.value as SortOption })}
               className="w-full appearance-none rounded-xl border border-slate-300 bg-white py-2.5 pl-3.5 pr-8 text-sm font-medium text-slate-900 shadow-xs outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
             >
+              <option value="added-desc">Last Added: Newest First</option>
               <option value="date-asc">Auction Date: Earliest</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -188,6 +199,35 @@ export function FilterBar({
                 }`}
               >
                 {p.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quick Last-Added Presets Row */}
+        <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-2.5">
+          <span className="hidden items-center text-xs font-semibold text-slate-500 sm:inline-flex">
+            Last Added:
+          </span>
+          {ADDED_PRESETS.map((a) => {
+            const active = filters.addedWithin === a.value;
+            return (
+              <button
+                key={a.label}
+                type="button"
+                onClick={() =>
+                  set({
+                    addedWithin: a.value,
+                    ...(a.value ? { sortBy: "added-desc" } : {}),
+                  })
+                }
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? "bg-emerald-600 text-white shadow-xs"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                {a.label}
               </button>
             );
           })}
@@ -340,6 +380,14 @@ export function FilterBar({
               <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
                 Max: ₹{Number(filters.maxPrice).toLocaleString("en-IN")}
                 <button type="button" onClick={() => set({ maxPrice: "" })} className="hover:text-indigo-900">
+                  ×
+                </button>
+              </span>
+            )}
+            {filters.addedWithin && (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                Added: Last {filters.addedWithin}d
+                <button type="button" onClick={() => set({ addedWithin: "" })} className="hover:text-emerald-900">
                   ×
                 </button>
               </span>
